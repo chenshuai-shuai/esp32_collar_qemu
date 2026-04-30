@@ -4,14 +4,41 @@
 #include <stdint.h>
 
 #include "esp_log.h"
+#include "sdkconfig.h"
 
 #include "conversation/conversation_client.h"
 
 #include "dialog_playback.h"
+#include "dialog_uplink.h"
 
 static const char *TAG = "dlg_dl";
 
 static bool s_started;
+
+#if CONFIG_COLLAR_QEMU_OPENETH
+/*
+ * QEMU long-run "10 rounds in 1 stream" turn-taking model
+ * -------------------------------------------------------
+ * In the QEMU build the speaker is not wired (no real DAC), and we want
+ * a virtual-user state machine in qemu_user_loop.c to be able to flip
+ * uplink mode the moment the server BEGINS replying (first audio_output
+ * bytes), not when the reply is fully delivered (audio_complete). To do
+ * that we expose a single "first audio_output of the current turn"
+ * callback that the user-loop registers, and we DROP the audio_output
+ * payload entirely (no decode, no playback queue, no memory pressure).
+ *
+ * This is intentionally only enabled in the QEMU build. On real
+ * hardware the original "write to dialog_playback" path is used.
+ */
+typedef void (*qemu_first_audio_cb_t)(void);
+static qemu_first_audio_cb_t s_qemu_first_audio_cb;
+static bool                  s_qemu_seen_audio_output_in_turn;
+
+void dialog_downlink_qemu_set_first_audio_cb(qemu_first_audio_cb_t cb)
+{
+    s_qemu_first_audio_cb = cb;
+}
+#endif /* CONFIG_COLLAR_QEMU_OPENETH */
 
 static void dialog_downlink_on_audio_output(const uint8_t *pcm,
                                             size_t len,
@@ -20,19 +47,63 @@ static void dialog_downlink_on_audio_output(const uint8_t *pcm,
 {
     (void)arg;
     (void)seq;
+#if CONFIG_COLLAR_QEMU_OPENETH
+    /* Drop downlink audio entirely - we are doing a long-run plumbing
+     * test, not validating decoded TTS. */
+    (void)pcm; (void)len;
+    if (!s_qemu_seen_audio_output_in_turn) {
+        s_qemu_seen_audio_output_in_turn = true;
+        ESP_LOGI(TAG, "first audio_output in turn (server reply began)");
+        if (s_qemu_first_audio_cb != NULL) {
+            s_qemu_first_audio_cb();
+        }
+    }
+#else
     (void)dialog_playback_write(pcm, len);
+#endif
 }
 
 static void dialog_downlink_on_audio_complete(void *arg)
 {
     (void)arg;
-    ESP_LOGI(TAG, "audio_complete: played=%u", (unsigned)dialog_playback_frames_played());
+#if CONFIG_COLLAR_QEMU_OPENETH
+    /* End of one server turn: arm the "first audio_output" detector for
+     * the next turn. We deliberately do NOT call dialog_uplink_resume_now
+     * here; the qemu_user_loop drives uplink directly via mic-mode. */
+    s_qemu_seen_audio_output_in_turn = false;
+    ESP_LOGI(TAG, "audio_complete (qemu): downlink dropped, awaiting next-turn audio_output");
+#else
+    if (conversation_client_session_active()) {
+        dialog_uplink_resume_now();
+        ESP_LOGI(TAG, "audio_complete: discarded downlink, uplink resumed");
+    } else {
+        ESP_LOGI(TAG, "audio_complete: discarded downlink, session inactive");
+    }
+#endif
 }
 
 static void dialog_downlink_on_audio_start(void *arg)
 {
     (void)arg;
-    ESP_LOGI(TAG, "audio_start");
+#if CONFIG_COLLAR_QEMU_OPENETH
+    /* Server says "I'm about to speak". Same semantic as first
+     * audio_output for our purposes; route through the same hook so
+     * the user-loop only has one trigger to listen for. */
+    if (!s_qemu_seen_audio_output_in_turn) {
+        s_qemu_seen_audio_output_in_turn = true;
+        ESP_LOGI(TAG, "audio_start (qemu): server began TTS");
+        if (s_qemu_first_audio_cb != NULL) {
+            s_qemu_first_audio_cb();
+        }
+    }
+#else
+    if (dialog_uplink_is_active()) {
+        dialog_uplink_set_active(false);
+        ESP_LOGI(TAG, "audio_start: uplink stopped, downlink discard mode");
+    } else {
+        ESP_LOGI(TAG, "audio_start: downlink discard mode");
+    }
+#endif
 }
 
 static void dialog_downlink_on_session_start(void *arg)

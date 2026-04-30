@@ -1,3 +1,30 @@
+# ---- ESP-IDF / CMake build outputs ----
 build/
+build-*/
+
+# ---- ESP-IDF managed components (resolved automatically by idf_component.yml) ----
+managed_components/
+
+# ---- ESP-IDF generated config copies ----
 sdkconfig.old
+sdkconfig.ci
+
+# ---- runtime / debug logs ----
+log.txt
+*.log
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+
+# ---- editor / OS ----
 .DS_Store
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---- Android side project (separate repo, kept locally for reference) ----
+Android_nRF_BLE/

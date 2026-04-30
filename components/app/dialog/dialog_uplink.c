@@ -42,6 +42,36 @@ static uint32_t dialog_calc_chunk_bytes(void)
     return (rate * ch * bps * DIALOG_UL_CHUNK_MS) / 1000U;
 }
 
+#if CONFIG_COLLAR_QEMU_OPENETH
+static uint32_t s_qemu_zero_pcm_lcg = 0x51EED123u;
+
+static int16_t qemu_low_noise_sample(void)
+{
+    s_qemu_zero_pcm_lcg ^= s_qemu_zero_pcm_lcg << 13;
+    s_qemu_zero_pcm_lcg ^= s_qemu_zero_pcm_lcg >> 17;
+    s_qemu_zero_pcm_lcg ^= s_qemu_zero_pcm_lcg << 5;
+    return (int16_t)((int32_t)(s_qemu_zero_pcm_lcg & 0x7FU) - 64);
+}
+
+static void qemu_replace_all_zero_pcm(uint8_t *pcm, size_t len)
+{
+    if (pcm == NULL || len < sizeof(int16_t) || (len % sizeof(int16_t)) != 0U) {
+        return;
+    }
+
+    int16_t *samples = (int16_t *)pcm;
+    const size_t sample_count = len / sizeof(int16_t);
+    for (size_t i = 0; i < sample_count; ++i) {
+        if (samples[i] != 0) {
+            return;
+        }
+    }
+    for (size_t i = 0; i < sample_count; ++i) {
+        samples[i] = qemu_low_noise_sample();
+    }
+}
+#endif
+
 void dialog_uplink_drain_stale(void)
 {
     static uint8_t drain[DIALOG_UL_SCRATCH_MAX_BYTES];
@@ -158,10 +188,10 @@ static void dialog_uplink_task(void *arg)
             }
         }
 
-        if (!conversation_client_stream_writable()) {
+        if (!conversation_client_session_active()) {
             if ((no_stream_log_seq++ % 50U) == 0U) {
                 ESP_LOGI(TAG,
-                         "waiting writable stream, state=%s",
+                         "waiting active session, state=%s",
                          conversation_client_state_str(conversation_client_get_state()));
             }
             filled = 0U;
@@ -169,6 +199,11 @@ static void dialog_uplink_task(void *arg)
         }
 
         if (!conversation_client_uplink_can_accept()) {
+            if ((bp_log++ % 50U) == 0U) {
+                ESP_LOGW(TAG, "uplink queue/backpressure: drop local chunk seq=%llu",
+                         (unsigned long long)(s_stats.seq + 1U));
+            }
+            filled = 0U;
             vTaskDelay(pdMS_TO_TICKS(5));
             continue;
         }
@@ -176,11 +211,14 @@ static void dialog_uplink_task(void *arg)
         uint64_t seq_try = s_stats.seq + 1U;
         esp_err_t tx = ESP_FAIL;
         while (s_ul_active) {
-            if (!conversation_client_stream_writable()) {
+            if (!conversation_client_session_active()) {
                 tx = ESP_ERR_INVALID_STATE;
                 break;
             }
 
+#if CONFIG_COLLAR_QEMU_OPENETH
+            qemu_replace_all_zero_pcm(scratch, chunk);
+#endif
             tx = conversation_client_send_audio(scratch, chunk, seq_try);
             if (tx == ESP_OK) {
                 s_stats.seq = seq_try;
@@ -296,6 +334,13 @@ void dialog_uplink_set_active(bool active)
     }
 }
 
+void dialog_uplink_resume_now(void)
+{
+    s_ul_active = true;
+    s_start_holdoff_until_us = 0LL;
+    s_holdoff_logged = false;
+}
+
 bool dialog_uplink_is_active(void)
 {
     return s_ul_active;
@@ -303,8 +348,9 @@ bool dialog_uplink_is_active(void)
 
 void dialog_uplink_reset_turn(void)
 {
-    /* Align with Android GrpcAudioClient talkSeq++ behavior: first packet seq=0. */
-    s_stats.seq = UINT64_MAX;
+    /* Android GrpcAudioClient direct mic paths start talkSeq at 1 and then
+     * send talkSeq++. Keep ESP uplink sequence numbering aligned with that. */
+    s_stats.seq = 0U;
     s_stats.sent_total = 0U;
     s_stats.dropped_total = 0U;
 }

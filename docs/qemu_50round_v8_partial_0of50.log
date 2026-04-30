@@ -1,0 +1,1084 @@
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x1574
+load:0x403cc710,len:0xc30
+load:0x403ce710,len:0x2f58
+entry 0x403cc71a
+I (2) boot: ESP-IDF v5.4-398-g473771bc14-dirty 2nd stage bootloader
+I (4) boot: compile time Apr 26 2026 16:39:08
+I (63) boot: chip revision: v0.3
+I (64) boot: efuse block revision: v0.0
+I (67) boot.esp32c3: SPI Speed      : 80MHz
+I (67) boot.esp32c3: SPI Mode       : SLOW READ
+I (68) boot.esp32c3: SPI Flash Size : 2MB
+I (70) boot: Enabling RNG early entropy source...
+I (74) boot: Partition Table:
+I (74) boot: ## Label            Usage          Type ST Offset   Length
+I (75) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (76) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (77) boot:  2 factory          factory app      00 00 00010000 00177000
+I (77) boot: End of partition table
+I (79) esp_image: segment 0: paddr=00010020 vaddr=3c070020 size=57b68h (359272) map
+I (137) esp_image: segment 1: paddr=00067b90 vaddr=3fc8e800 size=01498h (  5272) load
+I (140) esp_image: segment 2: paddr=00069030 vaddr=40380000 size=06fe8h ( 28648) load
+I (148) esp_image: segment 3: paddr=00070020 vaddr=42000020 size=61680h (398976) map
+I (214) esp_image: segment 4: paddr=000d16a8 vaddr=40386fe8 size=076fch ( 30460) load
+I (222) esp_image: segment 5: paddr=000d8dac vaddr=50000200 size=0001ch (    28) load
+I (226) boot: Loaded app from partition at offset 0x10000
+I (227) boot: Disabling RNG early entropy source...
+I (245) cpu_start: Unicore app
+I (258) cpu_start: Pro cpu start user code
+I (259) cpu_start: cpu freq: 160000000 Hz
+I (259) app_init: Application information:
+I (259) app_init: Project name:     esp_wifi_collar_qemu
+I (259) app_init: App version:      58f1397-dirty
+I (260) app_init: Compile time:     Apr 30 2026 00:31:02
+I (260) app_init: ELF file SHA256:  900d0a4ab...
+I (260) app_init: ESP-IDF:          v5.4-398-g473771bc14-dirty
+I (261) efuse_init: Min chip rev:     v0.3
+I (261) efuse_init: Max chip rev:     v1.99 
+I (261) efuse_init: Chip rev:         v0.3
+I (262) heap_init: Initializing. RAM available for dynamic allocation:
+I (263) heap_init: At 3FCAFB20 len 000104E0 (65 KiB): RAM
+I (263) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM
+I (263) heap_init: At 3FCDC710 len 00002950 (10 KiB): Retention RAM
+I (264) heap_init: At 5000021C len 00001DCC (7 KiB): RTCRAM
+I (294) spi_flash: detected chip: winbond
+I (295) spi_flash: flash io: dio
+I (296) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (297) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (300) main_task: Started on CPU0
+I (300) main_task: Calling app_main()
+I (300) main: FW-VER: v0.0.46-nghttp2-stream-uplink (build=46) compiled Apr 30 2026 00:31:32
+I (300) main: Boot start: project=esp_wifi_collar_qemu version=58f1397-dirty idf=v5.4-398-g473771bc14-dirty
+I (300) main: Chip info: model=esp32c3 cores=1 revision=3 features=0x12
+I (300) main: Reset reason: power_on (1)
+[HB 0] up=279ms tasks=7 heap=182512
+I (320) wifi_svc: Wi-Fi(QEMU OpenETH) status: initialized=no
+I (320) cloud_svc: Cloud status: state=unconfigured host=- port=0 addr=- wifi=no ok=0 fail=0 err=-
+I (320) conv_cli: status: state=IDLE configured=0 wifi=0 h2c=0 stream=0 session=0 id=- attempts=0 ok=0 fail=0 sent=0 rx_evt=0 rx_audio=0/0 grpc=0 err=-
+I (320) service_mgr: Wi-Fi state=starting
+I (440) wifi_svc: Ethernet driver started
+I (440) service_mgr: Wi-Fi state=connecting
+I (470) wifi_svc: Ethernet link up (QEMU open_eth)
+I (470) service_mgr: Wi-Fi state=connected
+I (470) wifi_svc: QEMU OpenETH bring-up complete; waiting for DHCP lease...
+I (470) cloud_svc: Cloud probe idle: host not configured
+I (470) conv_cli: conversation worker started (nghttp2 stream transport)
+I (470) conv_cli: conversation_client armed: traini-grpc-collar-dev-nlb-06c70e7556ee7ab5.elb.us-east-1.amazonaws.com:50051 rate=24000Hz ch=1 bits=16 enc=pcm16 base64=0
+I (480) conv_cli: StreamConversation transport: nghttp2; EndConversation remains minimal h2c
+I (490) app_mgr: Audio mode -> mic: continuous_capture=on boot_chime=done resources=reclaimed
+I (490) app_mgr: console: command reader ready (ESP:CONV_START / ESP:CONV_STOP:<sid>)
+I (490) dlg_ul: uplink task ready: chunk=960 B (20 ms)
+I (490) dlg_orch: end-rpc worker ready
+I (490) dlg_orch: orchestrator ready (uplink chunk=960 B)
+I (490) qemu_user: QEMU virtual user up (turn-taking-model): tick=200ms target=50 prelude=5000ms tail=infinite rx=infinite (audio_complete-only)
+I (490) service_mgr: Boot event received at 468977 us
+I (490) main: System scaffold started
+I (510) app_mgr: Mic denoise suppressed while conversation client is configured (reserve RAM for gRPC/manual-h2c)
+I (510) app_mgr: Mic test started: chunk=960B frames=480 frame_bytes=2 rate=24000 channels=1 denoise=speexdsp
+I (1470) wifi_svc: Ethernet got IP: 10.0.2.15 (QEMU NAT, default GW reachable)
+I (1470) service_mgr: Wi-Fi state=got_ip
+I (2040) dlg_ul: drained stale mic PCM: calls=31 bytes=32106 (2s aggregate)
+[HB 1] up=2279ms tasks=17 heap=118936
+I (4090) dlg_ul: drained stale mic PCM: calls=40 bytes=39430 (2s aggregate)
+[HB 2] up=4279ms tasks=17 heap=118936
+I (5310) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (5310) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (5310) conv_cli: status: state=IDLE configured=1 wifi=1 h2c=0 stream=0 session=0 id=- attempts=0 ok=0 fail=0 sent=0 rx_evt=0 rx_audio=0/0 grpc=0 err=-
+I (5700) qemu_user: state -> 1 (boot_done) [turn=0/50]
+I (5890) qemu_user: TEST START: 1 stream, 50 rounds, turn-taking model (prelude=5000ms voice=oneshot tail_wait=infinite rx_wait=infinite, ends only on audio_complete)
+I (5890) qemu_user: inject: ESP:CONV_START
+I (5890) dlg_orch: cmd='ESP:CONV_START'
+I (5890) dlg_orch: >>> CONV_START
+I (5890) wifi_svc: Realtime mode -> on (no-op on QEMU OpenETH)
+I (5890) conv_cli: pre-start EndConversation cleanup sid='sess-5865'
+I (5920) conv_cli: pre-start EndConversation cleanup OK sid='sess-5865'
+I (5920) conv_cli: conv-state: IDLE -> CONNECTING
+I (5920) conv_cli: conv-state: CONNECTING -> TALKING
+I (5920) qemu_user: state -> 2 (conv_start_sent) [turn=0/50]
+I (5960) dlg_ul: uplink holdoff: wait 4967 ms before first upload
+I (6100) dlg_ul: drained stale mic PCM: calls=45 bytes=43236 (2s aggregate)
+[HB 3] up=6280ms tasks=17 heap=118540
+I (8120) dlg_ul: drained stale mic PCM: calls=99 bytes=96936 (2s aggregate)
+[HB 4] up=8290ms tasks=17 heap=118540
+I (10140) dlg_ul: drained stale mic PCM: calls=99 bytes=96952 (2s aggregate)
+I (10310) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (10310) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (10310) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=0 ok=0 fail=0 sent=0 rx_evt=0 rx_audio=0/0 grpc=0 err=-
+[HB 5] up=10290ms tasks=17 heap=118540
+I (10950) dlg_ul: uplink tx ok: sent_total=1 seq=1 chunk=960
+I (10950) dlg_ul: pcm probe: seq=1 samples=480 mean_abs=32 peak=64 zero=0.8%
+I (10950) dlg_ul: sent=1 chunks (seq=1)
+I (10980) dlg_ul: mic fill: 922/960 B
+W (11050) dlg_ul: uplink queue/backpressure: drop local chunk seq=6
+I (11570) conv_cli: peer SETTINGS received: nghttp2
+I (11640) conv_cli: nghttp2 connected (ok=1 fail=0)
+I (11700) qemu_user: stream READY sid='sess-5865' starting turn 1/50
+I (11700) qemu_user: state -> 3 (turn_begin) [turn=0/50]
+W (12050) dlg_ul: uplink queue/backpressure: drop local chunk seq=6
+[HB 6] up=12290ms tasks=17 heap=96340
+W (13050) dlg_ul: uplink queue/backpressure: drop local chunk seq=6
+W (13660) conv_cli: nghttp2 stream open deferred: sid=1 sent=1 err=0x107
+I (13710) conv_cli: uplink wire: seq=1 raw=960 grpc_frame=997 send_ms=29
+I (13740) conv_cli: uplink wire: seq=2 raw=960 grpc_frame=997 send_ms=29
+I (13780) conv_cli: uplink wire: seq=3 raw=960 grpc_frame=997 send_ms=39
+I (13810) conv_cli: uplink wire: seq=4 raw=960 grpc_frame=997 send_ms=28
+I (14320) dlg_ul: uplink tx ok: sent_total=26 seq=26 chunk=960
+I (14320) dlg_ul: pcm probe: seq=26 samples=480 mean_abs=31 peak=64 zero=1.0%
+[HB 7] up=14292ms tasks=17 heap=96132
+I (14450) conv_cli: uplink wire: seq=25 raw=960 grpc_frame=996 send_ms=39
+W (14710) dlg_ul: uplink queue/backpressure: drop local chunk seq=39
+I (15060) dlg_ul: sent=50 chunks (seq=50)
+I (15090) dlg_ul: uplink tx ok: sent_total=51 seq=51 chunk=960
+I (15090) dlg_ul: pcm probe: seq=51 samples=480 mean_abs=30 peak=64 zero=0.6%
+I (15210) conv_cli: uplink wire: seq=50 raw=960 grpc_frame=997 send_ms=29
+I (15310) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (15310) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (15310) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=53 rx_evt=0 rx_audio=0/0 grpc=0 err=-
+I (15660) dlg_ul: mic fill: 910/960 B
+I (15880) dlg_ul: uplink tx ok: sent_total=76 seq=76 chunk=960
+I (15880) dlg_ul: pcm probe: seq=76 samples=480 mean_abs=31 peak=64 zero=0.8%
+I (16000) conv_cli: uplink wire: seq=75 raw=960 grpc_frame=997 send_ms=29
+[HB 8] up=16290ms tasks=17 heap=96152
+I (16600) dlg_ul: sent=100 chunks (seq=100)
+I (16630) dlg_ul: uplink tx ok: sent_total=101 seq=101 chunk=960
+I (16630) dlg_ul: pcm probe: seq=101 samples=480 mean_abs=33 peak=63 zero=0.4%
+I (16690) qemu_user: turn 1: prelude done -> voice fixture
+I (16690) qemu_user: state -> 4 (fixture_started) [turn=0/50]
+I (16750) conv_cli: uplink wire: seq=100 raw=960 grpc_frame=997 send_ms=39
+I (17390) dlg_ul: uplink tx ok: sent_total=126 seq=126 chunk=960
+I (17390) dlg_ul: pcm probe: seq=126 samples=480 mean_abs=32 peak=64 zero=0.6%
+I (17510) conv_cli: uplink wire: seq=125 raw=960 grpc_frame=996 send_ms=29
+W (17590) dlg_ul: uplink queue/backpressure: drop local chunk seq=133
+I (18110) dlg_ul: sent=150 chunks (seq=150)
+I (18140) dlg_ul: uplink tx ok: sent_total=151 seq=151 chunk=960
+I (18140) dlg_ul: pcm probe: seq=151 samples=480 mean_abs=557 peak=2733 zero=0.2%
+I (18260) conv_cli: uplink wire: seq=150 raw=960 grpc_frame=998 send_ms=29
+[HB 9] up=18291ms tasks=17 heap=96152
+I (18890) dlg_ul: uplink tx ok: sent_total=176 seq=176 chunk=960
+I (18890) dlg_ul: pcm probe: seq=176 samples=480 mean_abs=31 peak=64 zero=0.6%
+I (19020) conv_cli: uplink wire: seq=175 raw=960 grpc_frame=998 send_ms=39
+I (19100) dlg_ul: mic fill: 902/960 B
+I (19660) dlg_ul: sent=200 chunks (seq=200)
+I (19690) dlg_ul: uplink tx ok: sent_total=201 seq=201 chunk=960
+I (19690) dlg_ul: pcm probe: seq=201 samples=480 mean_abs=4949 peak=19313 zero=0.2%
+I (19810) conv_cli: uplink wire: seq=200 raw=960 grpc_frame=998 send_ms=29
+I (20310) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (20310) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (20310) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=216 rx_evt=0 rx_audio=0/0 grpc=0 err=-
+[HB 10] up=20289ms tasks=17 heap=96152
+W (20430) dlg_ul: uplink queue/backpressure: drop local chunk seq=225
+I (20470) dlg_ul: uplink tx ok: sent_total=226 seq=226 chunk=960
+I (20470) dlg_ul: pcm probe: seq=226 samples=480 mean_abs=30 peak=64 zero=1.2%
+I (20590) conv_cli: uplink wire: seq=225 raw=960 grpc_frame=998 send_ms=29
+I (21230) dlg_ul: sent=250 chunks (seq=250)
+I (21260) dlg_ul: uplink tx ok: sent_total=251 seq=251 chunk=960
+I (21260) dlg_ul: pcm probe: seq=251 samples=480 mean_abs=33 peak=64 zero=0.6%
+I (21390) conv_cli: uplink wire: seq=250 raw=960 grpc_frame=997 send_ms=39
+I (21700) qemu_user: turn 1: fixture played, switching to silence tail
+I (21700) qemu_user: state -> 5 (fixture_done) [turn=0/50]
+I (22030) dlg_ul: uplink tx ok: sent_total=276 seq=276 chunk=960
+I (22030) dlg_ul: pcm probe: seq=276 samples=480 mean_abs=31 peak=64 zero=0.2%
+I (22150) conv_cli: uplink wire: seq=275 raw=960 grpc_frame=998 send_ms=29
+I (22250) dlg_dl: session_start
+I (22250) conv_cli: rx event#1 which_event=0 msg_len=0 (audio_output=1 audio_complete=2 error=100)
+[HB 11] up=22289ms tasks=17 heap=95608
+I (22700) dlg_ul: mic fill: 894/960 B
+I (22770) dlg_ul: sent=300 chunks (seq=300)
+I (22800) dlg_ul: uplink tx ok: sent_total=301 seq=301 chunk=960
+I (22800) dlg_ul: pcm probe: seq=301 samples=480 mean_abs=32 peak=64 zero=0.8%
+I (22920) conv_cli: uplink wire: seq=300 raw=960 grpc_frame=998 send_ms=29
+W (23250) dlg_ul: uplink queue/backpressure: drop local chunk seq=316
+I (23560) dlg_ul: uplink tx ok: sent_total=326 seq=326 chunk=960
+I (23560) dlg_ul: pcm probe: seq=326 samples=480 mean_abs=31 peak=63 zero=0.6%
+I (23670) conv_cli: uplink wire: seq=325 raw=960 grpc_frame=998 send_ms=30
+I (24290) dlg_ul: sent=350 chunks (seq=350)
+I (24320) dlg_ul: uplink tx ok: sent_total=351 seq=351 chunk=960
+I (24320) dlg_ul: pcm probe: seq=351 samples=480 mean_abs=31 peak=64 zero=1.4%
+[HB 12] up=24293ms tasks=17 heap=89240
+I (24440) conv_cli: uplink wire: seq=350 raw=960 grpc_frame=997 send_ms=30
+W (25310) dlg_ul: uplink queue/backpressure: drop local chunk seq=369
+I (25310) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (25310) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (25310) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=1 rx_audio=0/0 grpc=0 err=-
+I (25410) conv_cli: rx event#2 which_event=1 msg_len=19210 (audio_output=1 audio_complete=2 error=100)
+I (25410) dlg_dl: audio_start (qemu): server began TTS
+I (25410) conv_cli: downlink audio discarded: event=1 seq=0 bytes=0 total=0
+I (25420) conv_cli: rx event#3 which_event=1 msg_len=19210 (audio_output=1 audio_complete=2 error=100)
+I (25420) conv_cli: downlink audio discarded: event=2 seq=0 bytes=0 total=0
+I (25420) conv_cli: rx event#4 which_event=1 msg_len=19210 (audio_output=1 audio_complete=2 error=100)
+I (25420) conv_cli: downlink audio discarded: event=3 seq=0 bytes=0 total=0
+I (25490) qemu_user: turn 1: first audio_output observed -> STOP uplink (half-duplex)
+I (25490) qemu_user: state -> 6 (rx_armed) [turn=0/50]
+I (25520) dlg_ul: drained stale mic PCM: calls=38 bytes=37952 (2s aggregate)
+I (25670) conv_cli: rx event#5 which_event=1 msg_len=19210 (audio_output=1 audio_complete=2 error=100)
+I (25740) conv_cli: rx event#6 which_event=1 msg_len=19210 (audio_output=1 audio_complete=2 error=100)
+I (26070) conv_cli: rx event#7 which_event=1 msg_len=19210 (audio_output=1 audio_complete=2 error=100)
+[HB 13] up=26290ms tasks=17 heap=95608
+W (26900) conv_cli: drop uplink seq=364 after send backpressure
+I (27530) dlg_ul: drained stale mic PCM: calls=40 bytes=96924 (2s aggregate)
+[HB 14] up=28291ms tasks=17 heap=95608
+I (29540) dlg_ul: drained stale mic PCM: calls=40 bytes=96548 (2s aggregate)
+I (30310) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (30310) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (30310) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 15] up=30298ms tasks=17 heap=95608
+I (31560) dlg_ul: drained stale mic PCM: calls=40 bytes=96482 (2s aggregate)
+[HB 16] up=32300ms tasks=17 heap=95608
+I (33570) dlg_ul: drained stale mic PCM: calls=40 bytes=96896 (2s aggregate)
+[HB 17] up=34298ms tasks=17 heap=95608
+I (35310) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (35310) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (35310) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (35600) dlg_ul: drained stale mic PCM: calls=40 bytes=96986 (2s aggregate)
+[HB 18] up=36298ms tasks=17 heap=95608
+I (37620) dlg_ul: drained stale mic PCM: calls=40 bytes=97412 (2s aggregate)
+[HB 19] up=38300ms tasks=17 heap=95608
+I (39630) dlg_ul: drained stale mic PCM: calls=40 bytes=96452 (2s aggregate)
+I (40310) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (40310) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (40310) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 20] up=40301ms tasks=17 heap=95608
+I (41630) dlg_ul: drained stale mic PCM: calls=40 bytes=96022 (2s aggregate)
+[HB 21] up=42300ms tasks=17 heap=95608
+I (43680) dlg_ul: drained stale mic PCM: calls=41 bytes=98398 (2s aggregate)
+[HB 22] up=44298ms tasks=17 heap=95608
+I (45310) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (45310) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (45310) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (45700) dlg_ul: drained stale mic PCM: calls=40 bytes=96550 (2s aggregate)
+[HB 23] up=46299ms tasks=17 heap=95608
+I (47700) dlg_ul: drained stale mic PCM: calls=40 bytes=96378 (2s aggregate)
+[HB 24] up=48298ms tasks=17 heap=95608
+I (49700) dlg_ul: drained stale mic PCM: calls=40 bytes=96000 (2s aggregate)
+I (50310) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (50310) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (50310) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 25] up=50298ms tasks=17 heap=95608
+I (51700) dlg_ul: drained stale mic PCM: calls=40 bytes=96058 (2s aggregate)
+[HB 26] up=52299ms tasks=17 heap=95608
+I (53750) dlg_ul: drained stale mic PCM: calls=41 bytes=98362 (2s aggregate)
+[HB 27] up=54298ms tasks=17 heap=95608
+I (55310) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (55310) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (55310) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (55690) qemu_user: turn 1: still waiting for audio_complete (30s elapsed in rx, ac_total=0, sid='sess-5865')
+I (55750) dlg_ul: drained stale mic PCM: calls=40 bytes=96028 (2s aggregate)
+[HB 28] up=56298ms tasks=17 heap=95608
+I (57800) dlg_ul: drained stale mic PCM: calls=41 bytes=98366 (2s aggregate)
+[HB 29] up=58299ms tasks=17 heap=95608
+I (59810) dlg_ul: drained stale mic PCM: calls=40 bytes=96484 (2s aggregate)
+I (60310) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (60310) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (60310) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 30] up=60298ms tasks=17 heap=95608
+I (61810) dlg_ul: drained stale mic PCM: calls=40 bytes=96042 (2s aggregate)
+[HB 31] up=62298ms tasks=17 heap=95608
+I (63860) dlg_ul: drained stale mic PCM: calls=41 bytes=98346 (2s aggregate)
+[HB 32] up=64299ms tasks=17 heap=95608
+I (65310) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (65310) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (65310) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (65880) dlg_ul: drained stale mic PCM: calls=40 bytes=97000 (2s aggregate)
+[HB 33] up=66299ms tasks=17 heap=95608
+I (67930) dlg_ul: drained stale mic PCM: calls=41 bytes=98360 (2s aggregate)
+[HB 34] up=68299ms tasks=17 heap=95608
+I (69960) dlg_ul: drained stale mic PCM: calls=40 bytes=97430 (2s aggregate)
+I (70310) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (70310) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (70310) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 35] up=70297ms tasks=17 heap=95608
+I (71960) dlg_ul: drained stale mic PCM: calls=40 bytes=96006 (2s aggregate)
+[HB 36] up=72298ms tasks=17 heap=95608
+I (74010) dlg_ul: drained stale mic PCM: calls=41 bytes=98390 (2s aggregate)
+[HB 37] up=74298ms tasks=17 heap=95608
+I (75310) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (75310) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (75310) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (76010) dlg_ul: drained stale mic PCM: calls=40 bytes=96010 (2s aggregate)
+[HB 38] up=76297ms tasks=17 heap=95608
+I (78030) dlg_ul: drained stale mic PCM: calls=40 bytes=96918 (2s aggregate)
+[HB 39] up=78298ms tasks=17 heap=95608
+I (80040) dlg_ul: drained stale mic PCM: calls=40 bytes=96500 (2s aggregate)
+I (80310) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (80310) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (80310) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 40] up=80297ms tasks=17 heap=95608
+I (82090) dlg_ul: drained stale mic PCM: calls=41 bytes=98404 (2s aggregate)
+[HB 41] up=82297ms tasks=17 heap=95608
+I (84130) dlg_ul: drained stale mic PCM: calls=39 bytes=97960 (2s aggregate)
+[HB 42] up=84298ms tasks=17 heap=95608
+I (85310) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (85310) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (85310) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (85690) qemu_user: turn 1: still waiting for audio_complete (60s elapsed in rx, ac_total=0, sid='sess-5865')
+I (86180) dlg_ul: drained stale mic PCM: calls=41 bytes=98422 (2s aggregate)
+[HB 43] up=86298ms tasks=17 heap=95608
+I (88190) dlg_ul: drained stale mic PCM: calls=40 bytes=96430 (2s aggregate)
+[HB 44] up=88297ms tasks=17 heap=95608
+I (90240) dlg_ul: drained stale mic PCM: calls=41 bytes=98424 (2s aggregate)
+I (90310) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (90310) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (90310) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 45] up=90298ms tasks=17 heap=95608
+I (92290) dlg_ul: drained stale mic PCM: calls=38 bytes=98374 (2s aggregate)
+[HB 46] up=92298ms tasks=17 heap=95608
+I (94330) dlg_ul: drained stale mic PCM: calls=39 bytes=97904 (2s aggregate)
+[HB 47] up=94299ms tasks=17 heap=95608
+I (95380) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (95380) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (95380) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 48] up=96297ms tasks=17 heap=95608
+I (96380) dlg_ul: drained stale mic PCM: calls=39 bytes=98384 (2s aggregate)
+[HB 49] up=98298ms tasks=17 heap=95608
+I (98380) dlg_ul: drained stale mic PCM: calls=40 bytes=96028 (2s aggregate)
+[HB 50] up=100299ms tasks=17 heap=95608
+I (100380) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (100380) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (100380) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (100430) dlg_ul: drained stale mic PCM: calls=41 bytes=98366 (2s aggregate)
+[HB 51] up=102297ms tasks=17 heap=95608
+I (102470) dlg_ul: drained stale mic PCM: calls=40 bytes=98026 (2s aggregate)
+[HB 52] up=104299ms tasks=17 heap=95608
+I (104510) dlg_ul: drained stale mic PCM: calls=40 bytes=97666 (2s aggregate)
+I (105380) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (105380) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (105380) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 53] up=106308ms tasks=17 heap=95608
+I (106550) dlg_ul: drained stale mic PCM: calls=34 bytes=98120 (2s aggregate)
+[HB 54] up=108334ms tasks=17 heap=95608
+I (108580) dlg_ul: drained stale mic PCM: calls=40 bytes=97396 (2s aggregate)
+[HB 55] up=110337ms tasks=17 heap=95608
+I (110380) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (110380) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (110380) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (110600) dlg_ul: drained stale mic PCM: calls=40 bytes=96918 (2s aggregate)
+[HB 56] up=112337ms tasks=17 heap=95608
+I (112630) dlg_ul: drained stale mic PCM: calls=40 bytes=97464 (2s aggregate)
+[HB 57] up=114337ms tasks=17 heap=95608
+I (114680) dlg_ul: drained stale mic PCM: calls=41 bytes=98394 (2s aggregate)
+I (115380) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (115380) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (115380) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (115690) qemu_user: turn 1: still waiting for audio_complete (90s elapsed in rx, ac_total=0, sid='sess-5865')
+[HB 58] up=116336ms tasks=17 heap=95608
+I (116690) dlg_ul: drained stale mic PCM: calls=40 bytes=96480 (2s aggregate)
+[HB 59] up=118336ms tasks=17 heap=95608
+I (118720) dlg_ul: drained stale mic PCM: calls=40 bytes=97414 (2s aggregate)
+[HB 60] up=120336ms tasks=17 heap=95608
+I (120380) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (120380) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (120380) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (120730) dlg_ul: drained stale mic PCM: calls=40 bytes=96492 (2s aggregate)
+[HB 61] up=122336ms tasks=17 heap=95628
+I (122730) dlg_ul: drained stale mic PCM: calls=40 bytes=96006 (2s aggregate)
+[HB 62] up=124337ms tasks=17 heap=95628
+I (124730) dlg_ul: drained stale mic PCM: calls=40 bytes=96048 (2s aggregate)
+I (125380) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (125380) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (125380) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 63] up=126336ms tasks=17 heap=95628
+I (126750) dlg_ul: drained stale mic PCM: calls=40 bytes=96906 (2s aggregate)
+[HB 64] up=128336ms tasks=17 heap=95840
+I (128760) dlg_ul: drained stale mic PCM: calls=40 bytes=96480 (2s aggregate)
+[HB 65] up=130336ms tasks=17 heap=95840
+I (130380) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (130380) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (130380) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (130760) dlg_ul: drained stale mic PCM: calls=40 bytes=96002 (2s aggregate)
+[HB 66] up=132337ms tasks=17 heap=95840
+I (132760) dlg_ul: drained stale mic PCM: calls=40 bytes=96034 (2s aggregate)
+[HB 67] up=134338ms tasks=17 heap=95840
+I (134770) dlg_ul: drained stale mic PCM: calls=40 bytes=96442 (2s aggregate)
+I (135380) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (135380) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (135380) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 68] up=136337ms tasks=17 heap=95840
+I (136820) dlg_ul: drained stale mic PCM: calls=41 bytes=98396 (2s aggregate)
+[HB 69] up=138337ms tasks=17 heap=95840
+I (138870) dlg_ul: drained stale mic PCM: calls=41 bytes=98418 (2s aggregate)
+[HB 70] up=140336ms tasks=17 heap=95840
+I (140380) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (140380) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (140380) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (140910) dlg_ul: drained stale mic PCM: calls=38 bytes=97896 (2s aggregate)
+[HB 71] up=142336ms tasks=17 heap=95840
+I (142910) dlg_ul: drained stale mic PCM: calls=40 bytes=96020 (2s aggregate)
+[HB 72] up=144338ms tasks=17 heap=95840
+I (144920) dlg_ul: drained stale mic PCM: calls=40 bytes=96450 (2s aggregate)
+I (145380) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (145380) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (145380) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (145690) qemu_user: turn 1: still waiting for audio_complete (120s elapsed in rx, ac_total=0, sid='sess-5865')
+[HB 73] up=146336ms tasks=17 heap=95840
+I (146940) dlg_ul: drained stale mic PCM: calls=39 bytes=96948 (2s aggregate)
+[HB 74] up=148336ms tasks=17 heap=95840
+I (148960) dlg_ul: drained stale mic PCM: calls=40 bytes=96946 (2s aggregate)
+[HB 75] up=150336ms tasks=17 heap=95840
+I (150380) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (150380) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (150380) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (150960) dlg_ul: drained stale mic PCM: calls=40 bytes=96086 (2s aggregate)
+[HB 76] up=152336ms tasks=17 heap=95840
+I (153010) dlg_ul: drained stale mic PCM: calls=41 bytes=98332 (2s aggregate)
+[HB 77] up=154335ms tasks=17 heap=95840
+I (155060) dlg_ul: drained stale mic PCM: calls=41 bytes=98412 (2s aggregate)
+I (155380) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (155380) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (155380) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 78] up=156335ms tasks=17 heap=95840
+I (157110) dlg_ul: drained stale mic PCM: calls=41 bytes=98442 (2s aggregate)
+[HB 79] up=158336ms tasks=17 heap=95840
+I (159160) dlg_ul: drained stale mic PCM: calls=41 bytes=98318 (2s aggregate)
+[HB 80] up=160335ms tasks=17 heap=95840
+I (160380) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (160380) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (160380) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (161170) dlg_ul: drained stale mic PCM: calls=40 bytes=96578 (2s aggregate)
+[HB 81] up=162335ms tasks=17 heap=95840
+I (163180) dlg_ul: drained stale mic PCM: calls=40 bytes=96374 (2s aggregate)
+[HB 82] up=164335ms tasks=17 heap=95840
+I (165180) dlg_ul: drained stale mic PCM: calls=40 bytes=96020 (2s aggregate)
+I (165380) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (165380) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (165380) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 83] up=166336ms tasks=17 heap=95840
+I (167190) dlg_ul: drained stale mic PCM: calls=39 bytes=96538 (2s aggregate)
+[HB 84] up=168335ms tasks=17 heap=95840
+I (169200) dlg_ul: drained stale mic PCM: calls=40 bytes=96464 (2s aggregate)
+[HB 85] up=170335ms tasks=17 heap=95840
+I (170380) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (170380) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (170380) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (171200) dlg_ul: drained stale mic PCM: calls=40 bytes=96006 (2s aggregate)
+[HB 86] up=172335ms tasks=17 heap=95840
+I (173230) dlg_ul: drained stale mic PCM: calls=40 bytes=97384 (2s aggregate)
+[HB 87] up=174335ms tasks=17 heap=95840
+I (175280) dlg_ul: drained stale mic PCM: calls=41 bytes=98452 (2s aggregate)
+I (175380) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (175380) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (175380) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (175690) qemu_user: turn 1: still waiting for audio_complete (150s elapsed in rx, ac_total=0, sid='sess-5865')
+[HB 88] up=176335ms tasks=17 heap=95840
+I (177330) dlg_ul: drained stale mic PCM: calls=41 bytes=98356 (2s aggregate)
+[HB 89] up=178335ms tasks=17 heap=95840
+I (179330) dlg_ul: drained stale mic PCM: calls=40 bytes=96026 (2s aggregate)
+[HB 90] up=180335ms tasks=17 heap=95840
+I (180380) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (180380) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (180380) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (181360) dlg_ul: drained stale mic PCM: calls=39 bytes=97512 (2s aggregate)
+[HB 91] up=182335ms tasks=17 heap=95840
+I (183380) dlg_ul: drained stale mic PCM: calls=40 bytes=96868 (2s aggregate)
+[HB 92] up=184335ms tasks=17 heap=95840
+I (185400) dlg_ul: drained stale mic PCM: calls=39 bytes=96604 (2s aggregate)
+I (185400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (185400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (185400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 93] up=186335ms tasks=17 heap=95840
+I (187400) dlg_ul: drained stale mic PCM: calls=40 bytes=96364 (2s aggregate)
+[HB 94] up=188336ms tasks=17 heap=95840
+I (189450) dlg_ul: drained stale mic PCM: calls=41 bytes=98410 (2s aggregate)
+[HB 95] up=190335ms tasks=17 heap=95840
+I (190400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (190400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (190400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (191500) dlg_ul: drained stale mic PCM: calls=41 bytes=98388 (2s aggregate)
+[HB 96] up=192335ms tasks=17 heap=95840
+I (193550) dlg_ul: drained stale mic PCM: calls=41 bytes=98374 (2s aggregate)
+[HB 97] up=194338ms tasks=17 heap=95840
+I (195400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (195400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (195400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (195580) dlg_ul: drained stale mic PCM: calls=40 bytes=97394 (2s aggregate)
+[HB 98] up=196335ms tasks=17 heap=95840
+I (197580) dlg_ul: drained stale mic PCM: calls=40 bytes=96032 (2s aggregate)
+[HB 99] up=198334ms tasks=17 heap=95840
+I (199580) dlg_ul: drained stale mic PCM: calls=40 bytes=96060 (2s aggregate)
+[HB 100] up=200335ms tasks=17 heap=95840
+I (200400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (200400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (200400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (201640) dlg_ul: drained stale mic PCM: calls=41 bytes=98602 (2s aggregate)
+[HB 101] up=202334ms tasks=17 heap=95840
+I (203640) dlg_ul: drained stale mic PCM: calls=40 bytes=96232 (2s aggregate)
+[HB 102] up=204334ms tasks=17 heap=95840
+I (205400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (205400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (205400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (205690) dlg_ul: drained stale mic PCM: calls=41 bytes=98370 (2s aggregate)
+I (205690) qemu_user: turn 1: still waiting for audio_complete (180s elapsed in rx, ac_total=0, sid='sess-5865')
+[HB 103] up=206334ms tasks=17 heap=95840
+I (207710) dlg_ul: drained stale mic PCM: calls=37 bytes=96994 (2s aggregate)
+[HB 104] up=208335ms tasks=17 heap=95840
+I (209760) dlg_ul: drained stale mic PCM: calls=41 bytes=98358 (2s aggregate)
+[HB 105] up=210334ms tasks=17 heap=95840
+I (210400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (210400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (210400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (211760) dlg_ul: drained stale mic PCM: calls=40 bytes=96056 (2s aggregate)
+[HB 106] up=212334ms tasks=17 heap=95840
+I (213780) dlg_ul: drained stale mic PCM: calls=40 bytes=96910 (2s aggregate)
+[HB 107] up=214334ms tasks=17 heap=95840
+I (215400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (215400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (215400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=1 stream=1 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (215780) dlg_ul: drained stale mic PCM: calls=40 bytes=96064 (2s aggregate)
+[HB 108] up=216334ms tasks=17 heap=95840
+I (217790) dlg_ul: drained stale mic PCM: calls=40 bytes=96458 (2s aggregate)
+[HB 109] up=218334ms tasks=17 heap=95840
+I (219840) dlg_ul: drained stale mic PCM: calls=41 bytes=98340 (2s aggregate)
+W (220160) conv_cli: h2 close: nghttp2-recv-fail (sock_errno=0 h2_code=0)
+[HB 110] up=220334ms tasks=17 heap=118488
+I (220400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (220400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (220400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (221840) dlg_ul: drained stale mic PCM: calls=40 bytes=96006 (2s aggregate)
+[HB 111] up=222334ms tasks=17 heap=118488
+I (223850) dlg_ul: drained stale mic PCM: calls=40 bytes=96480 (2s aggregate)
+[HB 112] up=224334ms tasks=17 heap=118488
+I (225400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (225400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (225400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (225900) dlg_ul: drained stale mic PCM: calls=41 bytes=98396 (2s aggregate)
+[HB 113] up=226334ms tasks=17 heap=118488
+I (227900) dlg_ul: drained stale mic PCM: calls=40 bytes=96054 (2s aggregate)
+[HB 114] up=228334ms tasks=17 heap=118488
+I (229950) dlg_ul: drained stale mic PCM: calls=41 bytes=98342 (2s aggregate)
+[HB 115] up=230334ms tasks=17 heap=118488
+I (230400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (230400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (230400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (232000) dlg_ul: drained stale mic PCM: calls=41 bytes=98400 (2s aggregate)
+[HB 116] up=232334ms tasks=17 heap=118488
+I (234050) dlg_ul: drained stale mic PCM: calls=41 bytes=98394 (2s aggregate)
+[HB 117] up=234333ms tasks=17 heap=118488
+I (235400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (235400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (235400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (235690) qemu_user: turn 1: still waiting for audio_complete (210s elapsed in rx, ac_total=0, sid='sess-5865')
+I (236050) dlg_ul: drained stale mic PCM: calls=40 bytes=96012 (2s aggregate)
+[HB 118] up=236333ms tasks=17 heap=118488
+I (238050) dlg_ul: drained stale mic PCM: calls=40 bytes=96040 (2s aggregate)
+[HB 119] up=238334ms tasks=17 heap=118488
+I (240050) dlg_ul: drained stale mic PCM: calls=40 bytes=96006 (2s aggregate)
+[HB 120] up=240333ms tasks=17 heap=118488
+I (240400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (240400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (240400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (242100) dlg_ul: drained stale mic PCM: calls=41 bytes=98326 (2s aggregate)
+[HB 121] up=242333ms tasks=17 heap=118488
+I (244100) dlg_ul: drained stale mic PCM: calls=40 bytes=96034 (2s aggregate)
+[HB 122] up=244333ms tasks=17 heap=118488
+I (245400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (245400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (245400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (246150) dlg_ul: drained stale mic PCM: calls=41 bytes=98380 (2s aggregate)
+[HB 123] up=246333ms tasks=17 heap=118488
+I (248160) dlg_ul: drained stale mic PCM: calls=40 bytes=96440 (2s aggregate)
+[HB 124] up=248333ms tasks=17 heap=118488
+I (250160) dlg_ul: drained stale mic PCM: calls=40 bytes=96030 (2s aggregate)
+[HB 125] up=250333ms tasks=17 heap=118488
+I (250400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (250400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (250400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (252210) dlg_ul: drained stale mic PCM: calls=41 bytes=98388 (2s aggregate)
+[HB 126] up=252333ms tasks=17 heap=118488
+I (254210) dlg_ul: drained stale mic PCM: calls=40 bytes=96012 (2s aggregate)
+[HB 127] up=254333ms tasks=17 heap=118488
+I (255400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (255400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (255400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (256260) dlg_ul: drained stale mic PCM: calls=41 bytes=98400 (2s aggregate)
+[HB 128] up=256333ms tasks=17 heap=118488
+I (258260) dlg_ul: drained stale mic PCM: calls=40 bytes=96034 (2s aggregate)
+[HB 129] up=258333ms tasks=17 heap=118488
+I (260300) dlg_ul: drained stale mic PCM: calls=40 bytes=97810 (2s aggregate)
+[HB 130] up=260333ms tasks=17 heap=118488
+I (260400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (260400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (260400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (262300) dlg_ul: drained stale mic PCM: calls=40 bytes=96120 (2s aggregate)
+[HB 131] up=262333ms tasks=17 heap=118488
+I (264350) dlg_ul: drained stale mic PCM: calls=41 bytes=98332 (2s aggregate)
+[HB 132] up=264333ms tasks=17 heap=118488
+I (265400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (265400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (265400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (265690) qemu_user: turn 1: still waiting for audio_complete (240s elapsed in rx, ac_total=0, sid='sess-5865')
+I (266350) dlg_ul: drained stale mic PCM: calls=40 bytes=96008 (2s aggregate)
+[HB 133] up=266333ms tasks=17 heap=118488
+I (268350) dlg_ul: drained stale mic PCM: calls=40 bytes=96004 (2s aggregate)
+[HB 134] up=268333ms tasks=17 heap=118488
+I (270350) dlg_ul: drained stale mic PCM: calls=40 bytes=96042 (2s aggregate)
+[HB 135] up=270333ms tasks=17 heap=118488
+I (270400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (270400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (270400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 136] up=272333ms tasks=17 heap=118488
+I (272400) dlg_ul: drained stale mic PCM: calls=41 bytes=98318 (2s aggregate)
+[HB 137] up=274333ms tasks=17 heap=118488
+I (274450) dlg_ul: drained stale mic PCM: calls=41 bytes=98420 (2s aggregate)
+I (275400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (275400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (275400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 138] up=276333ms tasks=17 heap=118488
+I (276500) dlg_ul: drained stale mic PCM: calls=41 bytes=98396 (2s aggregate)
+[HB 139] up=278333ms tasks=17 heap=118488
+I (278510) dlg_ul: drained stale mic PCM: calls=40 bytes=96480 (2s aggregate)
+[HB 140] up=280333ms tasks=17 heap=118488
+I (280400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (280400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (280400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (280510) dlg_ul: drained stale mic PCM: calls=40 bytes=96008 (2s aggregate)
+[HB 141] up=282332ms tasks=17 heap=118488
+I (282560) dlg_ul: drained stale mic PCM: calls=41 bytes=98380 (2s aggregate)
+[HB 142] up=284332ms tasks=17 heap=118488
+I (284610) dlg_ul: drained stale mic PCM: calls=41 bytes=98408 (2s aggregate)
+I (285400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (285400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (285400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 143] up=286332ms tasks=17 heap=118488
+I (286660) dlg_ul: drained stale mic PCM: calls=41 bytes=98388 (2s aggregate)
+[HB 144] up=288332ms tasks=17 heap=118488
+I (288710) dlg_ul: drained stale mic PCM: calls=41 bytes=98386 (2s aggregate)
+[HB 145] up=290332ms tasks=17 heap=118488
+I (290400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (290400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (290400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (290710) dlg_ul: drained stale mic PCM: calls=40 bytes=96000 (2s aggregate)
+[HB 146] up=292332ms tasks=17 heap=118488
+I (292750) dlg_ul: drained stale mic PCM: calls=40 bytes=97942 (2s aggregate)
+[HB 147] up=294332ms tasks=17 heap=118488
+I (294750) dlg_ul: drained stale mic PCM: calls=40 bytes=96004 (2s aggregate)
+I (295400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (295400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (295400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (295690) qemu_user: turn 1: still waiting for audio_complete (270s elapsed in rx, ac_total=0, sid='sess-5865')
+[HB 148] up=296332ms tasks=17 heap=118488
+I (296800) dlg_ul: drained stale mic PCM: calls=41 bytes=98402 (2s aggregate)
+[HB 149] up=298332ms tasks=17 heap=118488
+I (298810) dlg_ul: drained stale mic PCM: calls=40 bytes=96438 (2s aggregate)
+[HB 150] up=300332ms tasks=17 heap=118488
+I (300400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (300400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (300400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (300810) dlg_ul: drained stale mic PCM: calls=40 bytes=96028 (2s aggregate)
+[HB 151] up=302332ms tasks=17 heap=118488
+I (302810) dlg_ul: drained stale mic PCM: calls=40 bytes=96008 (2s aggregate)
+[HB 152] up=304332ms tasks=17 heap=118488
+I (304860) dlg_ul: drained stale mic PCM: calls=41 bytes=98388 (2s aggregate)
+I (305400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (305400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (305400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 153] up=306332ms tasks=17 heap=118488
+I (306860) dlg_ul: drained stale mic PCM: calls=40 bytes=96000 (2s aggregate)
+[HB 154] up=308332ms tasks=17 heap=118488
+I (308910) dlg_ul: drained stale mic PCM: calls=41 bytes=98366 (2s aggregate)
+[HB 155] up=310332ms tasks=17 heap=118488
+I (310400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (310400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (310400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (310920) dlg_ul: drained stale mic PCM: calls=40 bytes=96480 (2s aggregate)
+[HB 156] up=312333ms tasks=17 heap=118488
+I (312920) dlg_ul: drained stale mic PCM: calls=40 bytes=96032 (2s aggregate)
+[HB 157] up=314333ms tasks=17 heap=118488
+I (314970) dlg_ul: drained stale mic PCM: calls=41 bytes=98422 (2s aggregate)
+I (315400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (315400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (315400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 158] up=316333ms tasks=17 heap=118488
+I (316970) dlg_ul: drained stale mic PCM: calls=40 bytes=96000 (2s aggregate)
+[HB 159] up=318333ms tasks=17 heap=118488
+I (319020) dlg_ul: drained stale mic PCM: calls=41 bytes=98408 (2s aggregate)
+[HB 160] up=320332ms tasks=17 heap=118488
+I (320400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (320400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (320400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (321070) dlg_ul: drained stale mic PCM: calls=41 bytes=98350 (2s aggregate)
+[HB 161] up=322333ms tasks=17 heap=118488
+I (323070) dlg_ul: drained stale mic PCM: calls=40 bytes=96034 (2s aggregate)
+[HB 162] up=324335ms tasks=17 heap=118488
+I (325120) dlg_ul: drained stale mic PCM: calls=41 bytes=98362 (2s aggregate)
+I (325400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (325400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (325400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (325690) qemu_user: turn 1: still waiting for audio_complete (300s elapsed in rx, ac_total=0, sid='sess-5865')
+[HB 163] up=326333ms tasks=17 heap=118488
+I (327120) dlg_ul: drained stale mic PCM: calls=40 bytes=96006 (2s aggregate)
+[HB 164] up=328333ms tasks=17 heap=118488
+I (329170) dlg_ul: drained stale mic PCM: calls=41 bytes=98402 (2s aggregate)
+[HB 165] up=330332ms tasks=17 heap=118488
+I (330400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (330400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (330400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (331220) dlg_ul: drained stale mic PCM: calls=41 bytes=98428 (2s aggregate)
+[HB 166] up=332333ms tasks=17 heap=118488
+I (333270) dlg_ul: drained stale mic PCM: calls=41 bytes=98370 (2s aggregate)
+[HB 167] up=334332ms tasks=17 heap=118488
+I (335320) dlg_ul: drained stale mic PCM: calls=41 bytes=98396 (2s aggregate)
+I (335400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (335400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (335400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 168] up=336334ms tasks=17 heap=118488
+I (337370) dlg_ul: drained stale mic PCM: calls=41 bytes=98388 (2s aggregate)
+[HB 169] up=338333ms tasks=17 heap=118488
+I (339370) dlg_ul: drained stale mic PCM: calls=40 bytes=96008 (2s aggregate)
+[HB 170] up=340332ms tasks=17 heap=118488
+I (340400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (340400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (340400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (341390) dlg_ul: drained stale mic PCM: calls=40 bytes=96920 (2s aggregate)
+[HB 171] up=342331ms tasks=17 heap=118488
+I (343390) dlg_ul: drained stale mic PCM: calls=40 bytes=96018 (2s aggregate)
+[HB 172] up=344331ms tasks=17 heap=118488
+I (345400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (345400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (345400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (345440) dlg_ul: drained stale mic PCM: calls=41 bytes=98394 (2s aggregate)
+[HB 173] up=346331ms tasks=17 heap=118488
+I (347490) dlg_ul: drained stale mic PCM: calls=41 bytes=98388 (2s aggregate)
+[HB 174] up=348331ms tasks=17 heap=118488
+I (349490) dlg_ul: drained stale mic PCM: calls=40 bytes=96022 (2s aggregate)
+[HB 175] up=350331ms tasks=17 heap=118488
+I (350400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (350400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (350400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (351540) dlg_ul: drained stale mic PCM: calls=41 bytes=98418 (2s aggregate)
+[HB 176] up=352331ms tasks=17 heap=118488
+I (353590) dlg_ul: drained stale mic PCM: calls=41 bytes=98352 (2s aggregate)
+[HB 177] up=354331ms tasks=17 heap=118488
+I (355400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (355400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (355400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (355590) dlg_ul: drained stale mic PCM: calls=40 bytes=96054 (2s aggregate)
+I (355690) qemu_user: turn 1: still waiting for audio_complete (330s elapsed in rx, ac_total=0, sid='sess-5865')
+[HB 178] up=356331ms tasks=17 heap=118488
+I (357640) dlg_ul: drained stale mic PCM: calls=41 bytes=98340 (2s aggregate)
+[HB 179] up=358331ms tasks=17 heap=118488
+I (359640) dlg_ul: drained stale mic PCM: calls=40 bytes=96044 (2s aggregate)
+[HB 180] up=360331ms tasks=17 heap=118488
+I (360400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (360400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (360400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (361690) dlg_ul: drained stale mic PCM: calls=41 bytes=98368 (2s aggregate)
+[HB 181] up=362331ms tasks=17 heap=118488
+I (363740) dlg_ul: drained stale mic PCM: calls=41 bytes=98402 (2s aggregate)
+[HB 182] up=364331ms tasks=17 heap=118488
+I (365400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (365400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (365400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (365790) dlg_ul: drained stale mic PCM: calls=41 bytes=98388 (2s aggregate)
+[HB 183] up=366331ms tasks=17 heap=118488
+I (367790) dlg_ul: drained stale mic PCM: calls=40 bytes=96012 (2s aggregate)
+[HB 184] up=368330ms tasks=17 heap=118488
+I (369840) dlg_ul: drained stale mic PCM: calls=41 bytes=98360 (2s aggregate)
+[HB 185] up=370331ms tasks=17 heap=118488
+I (370400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (370400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (370400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (371840) dlg_ul: drained stale mic PCM: calls=40 bytes=96022 (2s aggregate)
+[HB 186] up=372331ms tasks=17 heap=118488
+I (373840) dlg_ul: drained stale mic PCM: calls=40 bytes=96006 (2s aggregate)
+[HB 187] up=374331ms tasks=17 heap=118488
+I (375400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (375400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (375400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (375890) dlg_ul: drained stale mic PCM: calls=41 bytes=98394 (2s aggregate)
+[HB 188] up=376330ms tasks=17 heap=118488
+I (377940) dlg_ul: drained stale mic PCM: calls=41 bytes=98374 (2s aggregate)
+[HB 189] up=378330ms tasks=17 heap=118488
+I (379940) dlg_ul: drained stale mic PCM: calls=40 bytes=96062 (2s aggregate)
+[HB 190] up=380330ms tasks=17 heap=118488
+I (380400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (380400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (380400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (381990) dlg_ul: drained stale mic PCM: calls=41 bytes=98360 (2s aggregate)
+[HB 191] up=382330ms tasks=17 heap=118488
+I (384040) dlg_ul: drained stale mic PCM: calls=41 bytes=98410 (2s aggregate)
+[HB 192] up=384330ms tasks=17 heap=118488
+I (385400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (385400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (385400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (385690) qemu_user: turn 1: still waiting for audio_complete (360s elapsed in rx, ac_total=0, sid='sess-5865')
+I (386090) dlg_ul: drained stale mic PCM: calls=41 bytes=98366 (2s aggregate)
+[HB 193] up=386330ms tasks=17 heap=118488
+I (388090) dlg_ul: drained stale mic PCM: calls=40 bytes=96040 (2s aggregate)
+[HB 194] up=388330ms tasks=17 heap=118488
+I (390140) dlg_ul: drained stale mic PCM: calls=41 bytes=98374 (2s aggregate)
+[HB 195] up=390330ms tasks=17 heap=118488
+I (390400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (390400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (390400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (392190) dlg_ul: drained stale mic PCM: calls=41 bytes=98376 (2s aggregate)
+[HB 196] up=392330ms tasks=17 heap=118488
+I (394190) dlg_ul: drained stale mic PCM: calls=40 bytes=96050 (2s aggregate)
+[HB 197] up=394330ms tasks=17 heap=118488
+I (395400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (395400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (395400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (396190) dlg_ul: drained stale mic PCM: calls=40 bytes=96022 (2s aggregate)
+[HB 198] up=396330ms tasks=17 heap=118488
+I (398240) dlg_ul: drained stale mic PCM: calls=41 bytes=98340 (2s aggregate)
+[HB 199] up=398330ms tasks=17 heap=118488
+I (400290) dlg_ul: drained stale mic PCM: calls=41 bytes=98404 (2s aggregate)
+[HB 200] up=400330ms tasks=17 heap=118488
+I (400400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (400400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (400400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (402340) dlg_ul: drained stale mic PCM: calls=41 bytes=98408 (2s aggregate)
+[HB 201] up=402330ms tasks=17 heap=118488
+[HB 202] up=404330ms tasks=17 heap=118488
+I (404390) dlg_ul: drained stale mic PCM: calls=41 bytes=98386 (2s aggregate)
+I (405400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (405400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (405400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 203] up=406330ms tasks=17 heap=118488
+I (406440) dlg_ul: drained stale mic PCM: calls=41 bytes=98394 (2s aggregate)
+[HB 204] up=408332ms tasks=17 heap=118488
+I (408450) dlg_ul: drained stale mic PCM: calls=40 bytes=96484 (2s aggregate)
+[HB 205] up=410329ms tasks=17 heap=118488
+I (410400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (410400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (410400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (410500) dlg_ul: drained stale mic PCM: calls=41 bytes=98368 (2s aggregate)
+[HB 206] up=412329ms tasks=17 heap=118488
+I (412500) dlg_ul: drained stale mic PCM: calls=40 bytes=96028 (2s aggregate)
+[HB 207] up=414330ms tasks=17 heap=118488
+I (414550) dlg_ul: drained stale mic PCM: calls=41 bytes=98378 (2s aggregate)
+I (415400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (415400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (415400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (415690) qemu_user: turn 1: still waiting for audio_complete (390s elapsed in rx, ac_total=0, sid='sess-5865')
+[HB 208] up=416330ms tasks=17 heap=118488
+I (416560) dlg_ul: drained stale mic PCM: calls=40 bytes=96502 (2s aggregate)
+[HB 209] up=418329ms tasks=17 heap=118488
+I (418610) dlg_ul: drained stale mic PCM: calls=41 bytes=98370 (2s aggregate)
+[HB 210] up=420329ms tasks=17 heap=118488
+I (420400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (420400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (420400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (420630) dlg_ul: drained stale mic PCM: calls=40 bytes=96956 (2s aggregate)
+[HB 211] up=422329ms tasks=17 heap=118488
+I (422680) dlg_ul: drained stale mic PCM: calls=41 bytes=98400 (2s aggregate)
+[HB 212] up=424330ms tasks=17 heap=118488
+I (424680) dlg_ul: drained stale mic PCM: calls=40 bytes=96004 (2s aggregate)
+I (425400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (425400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (425400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 213] up=426329ms tasks=17 heap=118488
+I (426730) dlg_ul: drained stale mic PCM: calls=41 bytes=98402 (2s aggregate)
+[HB 214] up=428329ms tasks=17 heap=118488
+I (428730) dlg_ul: drained stale mic PCM: calls=40 bytes=96004 (2s aggregate)
+[HB 215] up=430329ms tasks=17 heap=118488
+I (430400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (430400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (430400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (430730) dlg_ul: drained stale mic PCM: calls=40 bytes=96002 (2s aggregate)
+[HB 216] up=432329ms tasks=17 heap=118488
+I (432780) dlg_ul: drained stale mic PCM: calls=41 bytes=98442 (2s aggregate)
+[HB 217] up=434329ms tasks=17 heap=118488
+I (434830) dlg_ul: drained stale mic PCM: calls=41 bytes=98338 (2s aggregate)
+I (435400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (435400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (435400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 218] up=436329ms tasks=17 heap=118488
+I (436830) dlg_ul: drained stale mic PCM: calls=40 bytes=96014 (2s aggregate)
+[HB 219] up=438329ms tasks=17 heap=118488
+I (438880) dlg_ul: drained stale mic PCM: calls=41 bytes=98384 (2s aggregate)
+[HB 220] up=440329ms tasks=17 heap=118488
+I (440400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (440400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (440400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (440880) dlg_ul: drained stale mic PCM: calls=40 bytes=96018 (2s aggregate)
+[HB 221] up=442329ms tasks=17 heap=118488
+I (442930) dlg_ul: drained stale mic PCM: calls=41 bytes=98390 (2s aggregate)
+[HB 222] up=444329ms tasks=17 heap=118488
+I (444930) dlg_ul: drained stale mic PCM: calls=40 bytes=96002 (2s aggregate)
+I (445400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (445400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (445400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (445690) qemu_user: turn 1: still waiting for audio_complete (420s elapsed in rx, ac_total=0, sid='sess-5865')
+[HB 223] up=446329ms tasks=17 heap=118488
+I (446980) dlg_ul: drained stale mic PCM: calls=41 bytes=98390 (2s aggregate)
+[HB 224] up=448329ms tasks=17 heap=118488
+I (449030) dlg_ul: drained stale mic PCM: calls=41 bytes=98404 (2s aggregate)
+[HB 225] up=450329ms tasks=17 heap=118488
+I (450400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (450400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (450400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (451030) dlg_ul: drained stale mic PCM: calls=40 bytes=96002 (2s aggregate)
+[HB 226] up=452329ms tasks=17 heap=118488
+I (453030) dlg_ul: drained stale mic PCM: calls=40 bytes=96000 (2s aggregate)
+[HB 227] up=454329ms tasks=17 heap=118488
+I (455030) dlg_ul: drained stale mic PCM: calls=40 bytes=96026 (2s aggregate)
+I (455400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (455400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (455400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 228] up=456329ms tasks=17 heap=118488
+I (457080) dlg_ul: drained stale mic PCM: calls=41 bytes=98368 (2s aggregate)
+[HB 229] up=458329ms tasks=17 heap=118488
+I (459130) dlg_ul: drained stale mic PCM: calls=41 bytes=98372 (2s aggregate)
+[HB 230] up=460329ms tasks=17 heap=118488
+I (460400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (460400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (460400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (461180) dlg_ul: drained stale mic PCM: calls=41 bytes=98414 (2s aggregate)
+[HB 231] up=462328ms tasks=17 heap=118488
+I (463180) dlg_ul: drained stale mic PCM: calls=39 bytes=96014 (2s aggregate)
+[HB 232] up=464329ms tasks=17 heap=118488
+I (465190) dlg_ul: drained stale mic PCM: calls=40 bytes=96462 (2s aggregate)
+I (465400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (465400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (465400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 233] up=466328ms tasks=17 heap=118488
+I (467190) dlg_ul: drained stale mic PCM: calls=40 bytes=96062 (2s aggregate)
+[HB 234] up=468328ms tasks=17 heap=118488
+I (469240) dlg_ul: drained stale mic PCM: calls=41 bytes=98356 (2s aggregate)
+[HB 235] up=470328ms tasks=17 heap=118488
+I (470400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (470400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (470400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (471290) dlg_ul: drained stale mic PCM: calls=41 bytes=98384 (2s aggregate)
+[HB 236] up=472328ms tasks=17 heap=118488
+I (473340) dlg_ul: drained stale mic PCM: calls=41 bytes=98400 (2s aggregate)
+[HB 237] up=474328ms tasks=17 heap=118488
+I (475360) dlg_ul: drained stale mic PCM: calls=40 bytes=96960 (2s aggregate)
+I (475400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (475400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (475400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (475690) qemu_user: turn 1: still waiting for audio_complete (450s elapsed in rx, ac_total=0, sid='sess-5865')
+[HB 238] up=476328ms tasks=17 heap=118488
+I (477410) dlg_ul: drained stale mic PCM: calls=41 bytes=98400 (2s aggregate)
+[HB 239] up=478328ms tasks=17 heap=118488
+I (479460) dlg_ul: drained stale mic PCM: calls=41 bytes=98434 (2s aggregate)
+I (480400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (480400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (480400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 240] up=480358ms tasks=17 heap=118488
+I (481500) dlg_ul: drained stale mic PCM: calls=40 bytes=97874 (2s aggregate)
+[HB 241] up=482359ms tasks=17 heap=118488
+I (483540) dlg_ul: drained stale mic PCM: calls=40 bytes=97936 (2s aggregate)
+[HB 242] up=484358ms tasks=17 heap=118488
+I (485400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (485400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (485400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (485540) dlg_ul: drained stale mic PCM: calls=40 bytes=96034 (2s aggregate)
+[HB 243] up=486358ms tasks=17 heap=118488
+I (487590) dlg_ul: drained stale mic PCM: calls=41 bytes=98340 (2s aggregate)
+[HB 244] up=488358ms tasks=17 heap=118488
+I (489640) dlg_ul: drained stale mic PCM: calls=41 bytes=98400 (2s aggregate)
+I (490400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (490400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (490400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 245] up=490363ms tasks=17 heap=118488
+I (491640) dlg_ul: drained stale mic PCM: calls=40 bytes=96000 (2s aggregate)
+[HB 246] up=492358ms tasks=17 heap=118488
+I (493690) dlg_ul: drained stale mic PCM: calls=41 bytes=98434 (2s aggregate)
+[HB 247] up=494359ms tasks=17 heap=118488
+I (495400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (495400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (495400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (495700) dlg_ul: drained stale mic PCM: calls=40 bytes=96408 (2s aggregate)
+[HB 248] up=496359ms tasks=17 heap=118488
+I (497700) dlg_ul: drained stale mic PCM: calls=40 bytes=96026 (2s aggregate)
+[HB 249] up=498359ms tasks=17 heap=118488
+I (499700) dlg_ul: drained stale mic PCM: calls=40 bytes=96002 (2s aggregate)
+I (500400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (500400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (500400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 250] up=500362ms tasks=17 heap=118488
+I (501750) dlg_ul: drained stale mic PCM: calls=41 bytes=98400 (2s aggregate)
+[HB 251] up=502358ms tasks=17 heap=118488
+I (503750) dlg_ul: drained stale mic PCM: calls=40 bytes=96022 (2s aggregate)
+[HB 252] up=504359ms tasks=17 heap=118488
+I (505400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (505400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (505400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (505690) qemu_user: turn 1: still waiting for audio_complete (480s elapsed in rx, ac_total=0, sid='sess-5865')
+I (505800) dlg_ul: drained stale mic PCM: calls=41 bytes=98410 (2s aggregate)
+[HB 253] up=506358ms tasks=17 heap=118488
+I (507810) dlg_ul: drained stale mic PCM: calls=40 bytes=96486 (2s aggregate)
+[HB 254] up=508357ms tasks=17 heap=118488
+I (509860) dlg_ul: drained stale mic PCM: calls=41 bytes=98332 (2s aggregate)
+I (510400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (510400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (510400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 255] up=510361ms tasks=17 heap=118488
+I (511860) dlg_ul: drained stale mic PCM: calls=40 bytes=96022 (2s aggregate)
+[HB 256] up=512357ms tasks=17 heap=118488
+I (513910) dlg_ul: drained stale mic PCM: calls=41 bytes=98422 (2s aggregate)
+[HB 257] up=514357ms tasks=17 heap=118488
+I (515400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (515400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (515400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (515960) dlg_ul: drained stale mic PCM: calls=41 bytes=98340 (2s aggregate)
+[HB 258] up=516357ms tasks=17 heap=118488
+I (517960) dlg_ul: drained stale mic PCM: calls=40 bytes=96024 (2s aggregate)
+[HB 259] up=518357ms tasks=17 heap=118488
+I (520010) dlg_ul: drained stale mic PCM: calls=41 bytes=98420 (2s aggregate)
+I (520400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (520400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (520400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 260] up=520361ms tasks=17 heap=118488
+I (522020) dlg_ul: drained stale mic PCM: calls=39 bytes=96484 (2s aggregate)
+[HB 261] up=522357ms tasks=17 heap=118488
+I (524070) dlg_ul: drained stale mic PCM: calls=41 bytes=98396 (2s aggregate)
+[HB 262] up=524357ms tasks=17 heap=118488
+I (525400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (525400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (525400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (526120) dlg_ul: drained stale mic PCM: calls=41 bytes=98350 (2s aggregate)
+[HB 263] up=526357ms tasks=17 heap=118488
+I (528120) dlg_ul: drained stale mic PCM: calls=40 bytes=96020 (2s aggregate)
+[HB 264] up=528357ms tasks=17 heap=118488
+I (530170) dlg_ul: drained stale mic PCM: calls=41 bytes=98408 (2s aggregate)
+I (530400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (530400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (530400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 265] up=530359ms tasks=17 heap=118488
+I (532220) dlg_ul: drained stale mic PCM: calls=41 bytes=98358 (2s aggregate)
+[HB 266] up=532357ms tasks=17 heap=118488
+I (534220) dlg_ul: drained stale mic PCM: calls=40 bytes=96024 (2s aggregate)
+[HB 267] up=534357ms tasks=17 heap=118488
+I (535400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (535400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (535400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+I (535690) qemu_user: turn 1: still waiting for audio_complete (510s elapsed in rx, ac_total=0, sid='sess-5865')
+I (536270) dlg_ul: drained stale mic PCM: calls=41 bytes=98400 (2s aggregate)
+[HB 268] up=536357ms tasks=17 heap=118488
+I (538320) dlg_ul: drained stale mic PCM: calls=41 bytes=98436 (2s aggregate)
+[HB 269] up=538357ms tasks=17 heap=118488
+I (540370) dlg_ul: drained stale mic PCM: calls=41 bytes=98368 (2s aggregate)
+I (540400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (540400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (540400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 270] up=540361ms tasks=17 heap=118488
+I (542370) dlg_ul: drained stale mic PCM: calls=40 bytes=96040 (2s aggregate)
+[HB 271] up=542357ms tasks=17 heap=118488
+[HB 272] up=544357ms tasks=17 heap=118488
+I (544420) dlg_ul: drained stale mic PCM: calls=41 bytes=98344 (2s aggregate)
+I (545400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (545400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (545400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 273] up=546357ms tasks=17 heap=118488
+I (546420) dlg_ul: drained stale mic PCM: calls=40 bytes=96012 (2s aggregate)
+[HB 274] up=548356ms tasks=17 heap=118488
+I (548470) dlg_ul: drained stale mic PCM: calls=41 bytes=98396 (2s aggregate)
+I (550400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (550400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (550400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 275] up=550361ms tasks=17 heap=118488
+I (550520) dlg_ul: drained stale mic PCM: calls=41 bytes=98388 (2s aggregate)
+[HB 276] up=552356ms tasks=17 heap=118488
+I (552530) dlg_ul: drained stale mic PCM: calls=40 bytes=96514 (2s aggregate)
+[HB 277] up=554356ms tasks=17 heap=118488
+I (554580) dlg_ul: drained stale mic PCM: calls=41 bytes=98370 (2s aggregate)
+I (555400) wifi_svc: Wi-Fi(QEMU OpenETH) status: state=got_ip ip=10.0.2.15
+I (555400) cloud_svc: Cloud status: state=unconfigured host=- port=50051 addr=- wifi=ready ok=0 fail=0 err=-
+I (555400) conv_cli: status: state=TALKING configured=1 wifi=1 h2c=0 stream=0 session=1 id=sess-5865 attempts=1 ok=1 fail=0 sent=363 rx_evt=7 rx_audio=6/0 grpc=0 err=-
+[HB 278] up=556361ms tasks=17 heap=118488

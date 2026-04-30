@@ -1,0 +1,125 @@
+QEMU 单会话长跑稳定性突破: nghttp2 conn-window 修复 + 50 轮自循环测试夹具 (15/50)
+
+==== 阶段性结论 ====
+
+* 在 QEMU OpenETH 环境下，esp32c3 固件首次稳定通过单 session 多轮对话的 15/50 轮 audio_complete。
+* 所有历史卡死点全部修复（v6 turn8、v7 turn5、v8 turn1）。
+* 剩余阻塞点已定位但未修：server 在每轮 audio_complete 后会主动给 sid=1 发 END_STREAM (gRPC trailers)，与
+  当前固件的 STREAM REOPEN FORBIDDEN 不变量冲突，turn 16 起必死，需后续单独决策（A 方案：每轮新 session_id +
+  新 H2 stream / C 方案：复用 session_id 仅轮 stream）。详见 docs/STATUS_REPORT_2026_04_30_v10.md。
+
+==== 主要变更 ====
+
+1. conversation_client_manual.c — 全量切回 nghttp2 stream 客户端，并修复关键流控 bug
+   - 旧版本是手写 H2 帧 + 手发 DATA 的"manual h2"，现已改为 nghttp2 全托管：
+       nghttp2_session_client_new + send/recv/on_frame_recv/on_frame_send/
+       on_data_chunk_recv 一整套回调。
+   - **核心修复 (v10)**：在 nghttp2_session_client_new 后立即调用
+       nghttp2_session_set_local_window_size(session, NGHTTP2_FLAG_NONE,
+                                            /*stream_id=*/0,
+                                            1 * 1024 * 1024);
+     主动把 connection-level 接收窗口从默认 65535B 扩到 1MiB。原因：
+     * SETTINGS_INITIAL_WINDOW_SIZE 只对 stream-level 生效；
+     * connection-level 窗口必须用 WINDOW_UPDATE on stream 0 来扩；
+     * 否则一次 ~115KB 的 TTS burst 就把 conn-window 打到负值，server
+       被迫停发整条 TCP 上所有 stream，audio_complete 永远不来；
+     * 这就是 v6/v7 反复 turn 5/8 卡死 17 分钟+的根因。
+   - 同时保留两道冗余保险：
+     * SETTINGS_INITIAL_WINDOW_SIZE = 1MiB（v7 已合）
+     * 在 chunk_recv_cb 中显式 nghttp2_session_consume()（v9 已合，与默认
+       auto-window-update 等价但更显式）
+   - 增加 single-session/single-stream 硬不变量作为故障检测：
+     * h2_connect_if_needed() 拒绝 active session 内的静默 TCP 重连；
+     * h2_open_stream_if_needed() 拒绝 active session 内的静默 H2 stream 重开。
+     这两条不变量是 turn 16 失败被显式拦截的原因，做对了，但需要在下一阶段
+     根据"server 实际语义=每轮一条 stream"重新设计。
+   - 半双工：seen_first_audio==true 期间 xQueueReset(s_tx_queue)，避免上行
+     冲击下行 TCP 窗口；conv_task 在 downlink_active 期间停 uplink、用
+     h2_poll_rx() + 10ms vTaskDelay 的轻量 RX 节奏（v8 改 select(200) 真等
+     的实验失败，会把别的 task 饿死，已回滚）。
+
+2. 测试夹具 — components/app/qemu_user_loop.c (新增)
+   - 内置一个 50 轮 single-session 自动驱动器，串行触发
+       CONV_START -> TALKING -> 推 PCM -> CONV_STOP -> 等 audio_complete -> next turn。
+   - 加入 INVARIANT-BROKEN 监测：mid-test 出现 conv_state=IDLE 立即 halt 整个状态机，
+     不再下发 CONV_STOP/EndConversation，便于事后日志分析。
+   - tools/run_qemu_loop.sh 配套：until-done 模式跑直到 ALL 50 rounds done 或超时。
+   - main/app_main.c 在 QEMU 配置下启用该 loop，替代正常的 BLE/dialog manager。
+
+3. 麦克风模拟 — components/bsp/microphone_input.c
+   - 新增 microphone_input 子模块，QEMU 下用 test_voice_pcm.h 数组循环喂给
+     dialog_uplink，使整条上行链路在无硬件下也能跑。
+   - components/app/qemu_user_loop.c 通过 microphone_input_set_active() 控制
+     RX 期间是否给麦克风采样路径喂数据，实现"半双工 RX 期间停 uplink"。
+   - tools/gen_voice_pcm.py 可重新生成 test_voice_pcm.h（16kHz mono PCM16）。
+
+4. dialog_downlink / dialog_uplink — 行为对齐
+   - dialog_downlink.[ch] 暴露 audio_complete / audio_start 注册接口，并在事件计数器
+     上加 dlg_audio_complete_count() 给 qemu_user_loop 等。
+   - dialog_uplink.[ch] 添加 set_active(bool) 半双工接口；conversation_client
+     收到第一帧 audio_output 时自动 set_active(false)，next_turn 时 set_active(true)。
+   - 反压策略增加日志：uplink queue/backpressure: drop local chunk seq=N。
+
+5. wifi_service / wifi_service_openeth — 双轨
+   - 保留正常 wifi_service.c 用于真机 ESP32-C3，并新增 wifi_service_openeth.c
+     用于 QEMU OpenETH NIC，自动选择由 sdkconfig.qemu 控制。
+   - 上层 cloud/conversation 状态机不感知差异。
+
+6. 配置 / 构建 / 工具
+   - 新增 sdkconfig.qemu，明确 QEMU OpenETH + 1MB flash + 关闭 BLE 等不必要外设。
+   - QEMU_README.md 写明 idf.py -B build-qemu -DSDKCONFIG_DEFAULTS=sdkconfig.qemu build
+     和 tools/run_esp32c3_firmware_qemu.sh 的用法。
+   - main/firmware_version.h: build=46, version=v0.0.46-nghttp2-stream-uplink。
+   - tools/probe_sid_reuse.py / virtual_conversation_client.py: 端到端验证脚本。
+   - log.txt: 当前会话的实测原始日志快照（开发期参考，可清理）。
+
+7. 文档归档（docs/ 目录）
+   - HANDOFF_2026_04_27.md / HANDOFF_2026_04_27_v2.md: 切到 nghttp2 之前的交接。
+   - PROBE_FINDINGS_SAME_STREAM.md: same-stream 复用 session_id 的探针验证报告。
+   - QEMU_SINGLE_SESSION_10_ROUNDS_PLAN.md: 10 轮自动化方案。
+   - STATUS_REPORT_2026_04_30.md: 早间报告（v6 阶段，turn 8 卡）。
+   - STATUS_REPORT_2026_04_30_v10.md: ★ 本次最终状态报告，含 v6→v7→v8→v9→v10
+     全部修复的根因/证据/留下的 turn-16 决策。
+   - qemu_50round_v6_partial_7of50.log
+   - qemu_50round_v7_partial_4of50.log
+   - qemu_50round_v8_partial_0of50.log
+   - qemu_50round_v10_partial_15of50.log  ← 本次最佳成绩
+
+==== 验证结果 ====
+
+QEMU 单 session 50 轮串行（同一 sess-id 跨 turn 复用）:
+
+  turn  1/50 DONE   T= 25.215s   ac_total=1
+  turn  2/50 DONE   T= 68.415s   ac_total=2
+  turn  3/50 DONE   T= 82.615s   ac_total=3
+  turn  4/50 DONE   T=132.015s   ac_total=4
+  turn  5/50 DONE   T=145.415s   ac_total=5     ← v7 在这里卡 17min
+  turn  6/50 DONE   T=159.615s   ac_total=6
+  turn  7/50 DONE   T=180.015s   ac_total=7
+  turn  8/50 DONE   T=219.415s   ac_total=8     ← v6 在这里卡
+  turn  9/50 DONE   T=233.015s   ac_total=9
+  turn 10/50 DONE   T=248.015s   ac_total=10
+  turn 11/50 DONE   T=261.425s   ac_total=11
+  turn 12/50 DONE   T=278.015s   ac_total=12
+  turn 13/50 DONE   T=299.015s   ac_total=13
+  turn 14/50 DONE   T=314.615s   ac_total=14
+  turn 15/50 DONE   T=328.615s   ac_total=15
+
+之后 turn 16 起被 STREAM REOPEN FORBIDDEN 不变量拦截，已知问题，需后续决策。
+
+历史对比：v6 通过 7/50, v7 通过 4/50, v8 通过 0/50, v10 通过 15/50。
+
+==== 已知未解 ====
+
+* turn 16+ 必死：server 在每轮 audio_complete 后发 trailers 关 sid=1，
+  与"single H2 stream per session"硬不变量冲突。需要选 A 或 C 方案重做
+  stream 生命周期管理。详见 docs/STATUS_REPORT_2026_04_30_v10.md 的"决策点"
+  小节。
+* heap 在 QEMU 长跑下从 ~127KB 降到 ~118KB，每 4 分钟稳定回不上去——疑似
+  nghttp2 内部 stream 缓冲，需要在 turn 16 修复后回归一次再确认。
+
+==== 烧录命令 ====
+
+  source ~/esp/esp-idf/export.sh
+  idf.py -B build-qemu -DSDKCONFIG_DEFAULTS=sdkconfig.qemu build
+  bash tools/run_qemu_loop.sh until-done 2400 /tmp/qemu_50round.log

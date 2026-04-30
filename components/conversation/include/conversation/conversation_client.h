@@ -15,10 +15,13 @@ extern "C" {
  * conversation_client
  *
  *   gRPC client for traini.ConversationService on ESP32-C3.
- *   Transport: HTTP/2 cleartext (h2c) over lwIP sockets (manual framing).
+ *   Transport: HTTP/2 cleartext (h2c) over lwIP sockets. StreamConversation
+ *              uses nghttp2 for SETTINGS/HPACK/DATA/flow control; the already
+ *              stable EndConversation path remains a minimal short-lived h2c
+ *              sender.
  *   Payload:   gRPC length-prefixed Protobuf (nanopb). AudioChunk.audio_data
- *              is base64-encoded (ASCII), byte-identical to the Android
- *              companion's GrpcAudioClient.
+ *              carries raw PCM16 bytes by default, matching the Android app's
+ *              GrpcAudioClient.setEncodeAudioAsBase64(false) startup setting.
  *
  *   This header exposes both:
  *     - low-level lifecycle helpers (start/send_audio/end_session) used by
@@ -77,6 +80,12 @@ void conversation_client_set_audio_complete_listener(conversation_event_cb_t cb,
 void conversation_client_set_audio_start_listener(conversation_event_cb_t cb, void *arg);
 void conversation_client_set_session_start_listener(conversation_event_cb_t cb, void *arg);
 void conversation_client_set_error_listener(conversation_error_cb_t cb, void *arg);
+
+/* Monotonic counter of audio_complete (TTS finished) events received from
+ * the server. Used by sources (e.g. QEMU virtual-user driver) that need
+ * to wait for "TTS done" without stealing the dialog_downlink listener
+ * slot. Safe to read from any task. */
+uint32_t conversation_client_audio_complete_count(void);
 
 /* ------------- high-level state machine --------------------------- */
 
