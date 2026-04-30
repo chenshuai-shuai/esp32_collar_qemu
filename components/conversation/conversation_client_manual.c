@@ -37,6 +37,66 @@
 #define TAG "conv_cli"
 
 /*
+ * 2026-04-30 v17 — DOWNLINK-FOCUSED VERBOSE TRACE.
+ *
+ * User confirmed: "上行已经稳定，关注下行：数据从哪里来、走到哪里、走了多少、
+ * 收到的是不是，关键是要在一个 session 中跑完 50 轮"。
+ *
+ * v16 turned ON every H2 frame including uplink wire — the uplink-wire
+ * trace alone produced ~1800 log lines in 12 turns and obscured the
+ * downlink picture. v17 splits the macro:
+ *
+ *   CONV_VERBOSE_TRACE          downlink-side traces (RX H2 frames,
+ *                               DATA chunks, gRPC frame slicing,
+ *                               every ConversationEvent, audio_output
+ *                               PCM size + sequence_number, audio_complete
+ *                               summary, stream-end snapshots).
+ *                               Default ON in QEMU builds because that
+ *                               is exactly what the user asked to see.
+ *
+ *   CONV_VERBOSE_UPLINK_TRACE   per-seq uplink wire trace + per-call
+ *                               ng_send_cb size etc. Default OFF.
+ *                               Re-enable with -DCONV_VERBOSE_UPLINK_TRACE=1
+ *                               only when actively debugging uplink
+ *                               regressions.
+ */
+#ifndef CONV_VERBOSE_TRACE
+#  if CONFIG_COLLAR_QEMU_OPENETH
+#    define CONV_VERBOSE_TRACE 1
+#  else
+#    define CONV_VERBOSE_TRACE 0
+#  endif
+#endif
+#ifndef CONV_VERBOSE_UPLINK_TRACE
+#  define CONV_VERBOSE_UPLINK_TRACE 0
+#endif
+
+
+#if CONV_VERBOSE_TRACE
+#  define CONV_TRACE(fmt, ...) ESP_LOGI(TAG, "TRACE " fmt, ##__VA_ARGS__)
+#else
+#  define CONV_TRACE(fmt, ...) ((void)0)
+#endif
+
+static const char *h2_frame_type_str(uint8_t t)
+{
+    switch (t) {
+    case 0x00: return "DATA";
+    case 0x01: return "HEADERS";
+    case 0x02: return "PRIORITY";
+    case 0x03: return "RST_STREAM";
+    case 0x04: return "SETTINGS";
+    case 0x05: return "PUSH_PROMISE";
+    case 0x06: return "PING";
+    case 0x07: return "GOAWAY";
+    case 0x08: return "WINDOW_UPDATE";
+    case 0x09: return "CONTINUATION";
+    default:   return "UNKNOWN";
+    }
+}
+
+
+/*
  * conv_cli stack budget.
  *
  * On the QEMU OpenETH bring-up we observed a stack overflow inside
@@ -113,6 +173,10 @@ typedef struct {
     uint32_t connect_successes;
     uint32_t connect_failures;
     uint32_t audio_complete_count;
+    int64_t  last_downlink_rx_us;     /* monotonic timestamp of most recent
+                                         audio_output OR audio_complete event;
+                                         used by qemu_user_loop to detect
+                                         "TTS quiet window" end-of-utterance. */
     char     last_error[96];
 
     conversation_audio_output_cb_t audio_output_cb;
@@ -423,6 +487,18 @@ static void h2_close(const char *why)
     s_h2.headers_sent = false;
     s_h2.data_pending = false;
     s_h2.rx_len = 0;
+    /* Reset stream_id when closing the H2 transport. Otherwise a residual
+     * non-zero stream_id from the just-closed transport would cause
+     * h2_open_stream_if_needed() to (incorrectly) refuse to open a new
+     * stream for the NEXT conversation, even though the new conversation
+     * has its own fresh session_id and is allowed to open a brand-new
+     * stream id (1, 3, 5, ... from nghttp2's perspective).
+     * The "STREAM REOPEN FORBIDDEN" guard is meant to catch the
+     * "server closed our stream mid-session and we'd silently spawn a
+     * new sid that the server cannot associate with the same session_id"
+     * race -- it is NOT meant to block a new conversation. Clearing
+     * stream_id here keeps both behaviours correct. (2026-04-30 v12) */
+    s_h2.stream_id = 0;
     s_h2.conn_remote_window = 65535;
     s_h2.stream_remote_window = s_h2.peer_initial_window;
     s_h2.seen_first_event = false;
@@ -516,22 +592,25 @@ static void handle_downlink_message(const uint8_t *data, size_t msg_len)
          * we haven't taught the firmware to handle (e.g. an extension), or pb_decode
          * accepted a frame whose oneof was unset.
          */
-        if (s_conv.rx_events <= 8U
-            || (evt.which_event != traini_ConversationEvent_audio_output_tag
-                && evt.which_event != traini_ConversationEvent_audio_complete_tag
-                && evt.which_event != traini_ConversationEvent_error_tag)) {
-            ESP_LOGI(TAG,
-                     "rx event#%lu which_event=%u msg_len=%u (audio_output=%d audio_complete=%d error=%d)",
-                     (unsigned long)s_conv.rx_events,
-                     (unsigned)evt.which_event,
-                     (unsigned)msg_len,
-                     (int)traini_ConversationEvent_audio_output_tag,
-                     (int)traini_ConversationEvent_audio_complete_tag,
-                     (int)traini_ConversationEvent_error_tag);
-        }
+        /* 2026-04-30 v16: print EVERY decoded ConversationEvent so the
+         * log can be replayed turn-by-turn without losing any audio_output
+         * frame. Previously we capped at 8 events to keep logs small;
+         * with verbose trace on we want all of them. */
+        ESP_LOGI(TAG,
+                 "rx event#%lu which_event=%u msg_len=%u (audio_output=%d audio_complete=%d error=%d)",
+                 (unsigned long)s_conv.rx_events,
+                 (unsigned)evt.which_event,
+                 (unsigned)msg_len,
+                 (int)traini_ConversationEvent_audio_output_tag,
+                 (int)traini_ConversationEvent_audio_complete_tag,
+                 (int)traini_ConversationEvent_error_tag);
+
         if (evt.which_event == traini_ConversationEvent_audio_output_tag) {
+            const int64_t now_us = esp_timer_get_time();
+            const int64_t prev_us = s_conv.last_downlink_rx_us;
             s_conv.rx_audio_events++;
             s_conv.rx_audio_bytes += audio_discard.bytes;
+            s_conv.last_downlink_rx_us = now_us;
             if (!s_h2.seen_first_audio) {
                 s_h2.seen_first_audio = true;
                 s_conv.downlink_active = true;
@@ -540,22 +619,54 @@ static void handle_downlink_message(const uint8_t *data, size_t msg_len)
                 }
                 if (s_conv.audio_start_cb) s_conv.audio_start_cb(s_conv.audio_start_cb_arg);
             }
-            if (s_conv.rx_audio_events <= 3U || (s_conv.rx_audio_events % 20U) == 0U) {
-                ESP_LOGI(TAG,
-                         "downlink audio discarded: event=%lu seq=%lld bytes=%lu total=%lu",
-                         (unsigned long)s_conv.rx_audio_events,
-                         (long long)evt.event.audio_output.sequence_number,
-                         (unsigned long)audio_discard.bytes,
-                         (unsigned long)s_conv.rx_audio_bytes);
-            }
+            /* v17: print EVERY audio_output with seq/bytes/cumulative/inter-arrival
+             * gap, so the log shows exactly when downlink stalls vs flows.
+             * The Android client gates uplink on this same audio_output stream
+             * so we want to see each one. The dialog_downlink listener decides
+             * what to do with the PCM (decode / drop / forward); this trace is
+             * one level lower (right at the gRPC->protobuf boundary). */
+            const int64_t gap_ms = prev_us > 0 ? (now_us - prev_us) / 1000LL : -1;
+            ESP_LOGI(TAG,
+                     "downlink audio_output#%lu seq=%lld pcm=%lu cum=%lu gap_ms=%lld cb=%s",
+                     (unsigned long)s_conv.rx_audio_events,
+                     (long long)evt.event.audio_output.sequence_number,
+                     (unsigned long)audio_discard.bytes,
+                     (unsigned long)s_conv.rx_audio_bytes,
+                     (long long)gap_ms,
+                     s_conv.audio_output_cb ? "set" : "null");
+            /* NOTE: pb_decode_bytes_discard() throws away the actual PCM bytes
+             * before we get here -- s_conv.audio_output_cb cannot receive a
+             * meaningful pointer/len in this build. Routing of decoded PCM
+             * happens in handle_downlink_message via the discard path; the
+             * higher-level dialog_downlink layer handles its own QEMU drop
+             * policy. (See dialog_downlink.c on_audio_output.) */
         } else if (evt.which_event == traini_ConversationEvent_audio_complete_tag) {
+            const int64_t now_us = esp_timer_get_time();
             s_h2.seen_first_audio = false;
             s_conv.downlink_active = false;
             s_conv.audio_complete_count++;
+            s_conv.last_downlink_rx_us = now_us;
+            /* v17: print summary so we know exactly what the just-completed
+             * server turn delivered before audio_complete fired. */
+            ESP_LOGI(TAG,
+                     "downlink AUDIO_COMPLETE #%lu cum_bytes=%lu cum_audio_evt=%lu rx_evt=%lu",
+                     (unsigned long)s_conv.audio_complete_count,
+                     (unsigned long)s_conv.rx_audio_bytes,
+                     (unsigned long)s_conv.rx_audio_events,
+                     (unsigned long)s_conv.rx_events);
             if (s_conv.audio_complete_cb) s_conv.audio_complete_cb(s_conv.audio_complete_cb_arg);
         } else if (evt.which_event == traini_ConversationEvent_error_tag) {
+            ESP_LOGW(TAG,
+                     "downlink ERROR code='%s' msg='%s'",
+                     err_code[0] ? err_code : "-",
+                     err_msg[0] ? err_msg : "-");
             if (s_conv.error_cb) s_conv.error_cb(err_code, err_msg, s_conv.error_cb_arg);
+        } else {
+            ESP_LOGW(TAG,
+                     "downlink UNKNOWN event tag=%u msg_len=%u",
+                     (unsigned)evt.which_event, (unsigned)msg_len);
         }
+
     } else {
         ESP_LOGW(TAG, "downlink protobuf decode failed: msg_len=%u err=%s",
                  (unsigned)msg_len, PB_GET_ERROR(&is));
@@ -628,10 +739,24 @@ static void h2_mark_stream_ended(const char *why)
         s_h2.rx_len = 0;
     }
     if (why != NULL) {
-        ESP_LOGW(TAG, "stream ended by server: %s sid=%u",
-                 why, (unsigned)s_h2.stream_id);
+        const int64_t last_rx = s_conv.last_downlink_rx_us;
+        const int64_t age_ms = last_rx > 0
+            ? (esp_timer_get_time() - last_rx) / 1000LL
+            : -1;
+        ESP_LOGW(TAG,
+                 "stream ended by server: %s sid=%u rx_evt=%lu rx_audio=%lu/%lu ac=%lu sent=%lu last_rx_age_ms=%lld pending=%d hdrs_sent=%d",
+                 why, (unsigned)s_h2.stream_id,
+                 (unsigned long)s_conv.rx_events,
+                 (unsigned long)s_conv.rx_audio_events,
+                 (unsigned long)s_conv.rx_audio_bytes,
+                 (unsigned long)s_conv.audio_complete_count,
+                 (unsigned long)s_conv.sent_chunks,
+                 (long long)age_ms,
+                 (int)s_h2.data_pending,
+                 (int)s_h2.headers_sent);
     }
 }
+
 
 static nghttp2_ssize ng_send_cb(nghttp2_session *session,
                                 const uint8_t *data,
@@ -664,19 +789,29 @@ static nghttp2_ssize ng_recv_cb(nghttp2_session *session,
     (void)user_data;
     int n = recv(s_h2.sock, buf, length, 0);
     if (n > 0) {
+        /* No per-call trace here: ng_recv_cb fires on EVERY socket
+         * readable wakeup including 1-byte TCP coalescing edge cases
+         * and produces ~1500 lines per turn. The interesting "what
+         * does the server send" view lives in ng_on_frame_recv_cb +
+         * ng_on_data_chunk_recv_cb where we already log per H2 frame
+         * and per DATA chunk. (v17) */
         return (nghttp2_ssize)n;
     }
+
     if (n == 0) {
+        CONV_TRACE("ng_recv_cb: EOF (peer closed TCP)");
         return NGHTTP2_ERR_EOF;
     }
     if (errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR) {
         return NGHTTP2_ERR_WOULDBLOCK;
     }
     s_h2.last_sock_errno = errno;
+    CONV_TRACE("ng_recv_cb: ERR errno=%d", errno);
     return NGHTTP2_ERR_CALLBACK_FAILURE;
 }
 
 static ssize_t ng_data_read_cb(nghttp2_session *session,
+
                                int32_t stream_id,
                                uint8_t *buf,
                                size_t length,
@@ -706,6 +841,47 @@ static int ng_on_frame_recv_cb(nghttp2_session *session,
 {
     (void)session;
     (void)user_data;
+#if CONV_VERBOSE_TRACE
+    /* Print every received H2 frame with its type/flags/sid/length so the
+     * log lets us reconstruct exactly what the server pushed and in what
+     * order, including SETTINGS / WINDOW_UPDATE / PING / GOAWAY / RST. */
+    {
+        const char *kind = h2_frame_type_str(frame->hd.type);
+        if (frame->hd.type == NGHTTP2_WINDOW_UPDATE) {
+            CONV_TRACE("h2 RX %s sid=%d flags=0x%02x len=%u inc=%u",
+                       kind, (int)frame->hd.stream_id,
+                       (unsigned)frame->hd.flags,
+                       (unsigned)frame->hd.length,
+                       (unsigned)frame->window_update.window_size_increment);
+        } else if (frame->hd.type == NGHTTP2_GOAWAY) {
+            CONV_TRACE("h2 RX %s last_sid=%d err=0x%x",
+                       kind, (int)frame->goaway.last_stream_id,
+                       (unsigned)frame->goaway.error_code);
+        } else if (frame->hd.type == NGHTTP2_RST_STREAM) {
+            CONV_TRACE("h2 RX %s sid=%d err=0x%x",
+                       kind, (int)frame->hd.stream_id,
+                       (unsigned)frame->rst_stream.error_code);
+        } else if (frame->hd.type == NGHTTP2_HEADERS) {
+            CONV_TRACE("h2 RX %s sid=%d flags=0x%02x len=%u END_STREAM=%d END_HEADERS=%d",
+                       kind, (int)frame->hd.stream_id,
+                       (unsigned)frame->hd.flags,
+                       (unsigned)frame->hd.length,
+                       (frame->hd.flags & NGHTTP2_FLAG_END_STREAM) ? 1 : 0,
+                       (frame->hd.flags & NGHTTP2_FLAG_END_HEADERS) ? 1 : 0);
+        } else if (frame->hd.type == NGHTTP2_DATA) {
+            CONV_TRACE("h2 RX %s sid=%d flags=0x%02x len=%u END_STREAM=%d",
+                       kind, (int)frame->hd.stream_id,
+                       (unsigned)frame->hd.flags,
+                       (unsigned)frame->hd.length,
+                       (frame->hd.flags & NGHTTP2_FLAG_END_STREAM) ? 1 : 0);
+        } else {
+            CONV_TRACE("h2 RX %s sid=%d flags=0x%02x len=%u",
+                       kind, (int)frame->hd.stream_id,
+                       (unsigned)frame->hd.flags,
+                       (unsigned)frame->hd.length);
+        }
+    }
+#endif
     if (frame->hd.type == NGHTTP2_SETTINGS && (frame->hd.flags & NGHTTP2_FLAG_ACK) == 0) {
         s_h2.peer_settings_seen = true;
         ESP_LOGI(TAG, "peer SETTINGS received: nghttp2");
@@ -725,12 +901,22 @@ static int ng_on_frame_recv_cb(nghttp2_session *session,
     return 0;
 }
 
+
 static int ng_on_frame_send_cb(nghttp2_session *session,
                                const nghttp2_frame *frame,
                                void *user_data)
 {
     (void)session;
     (void)user_data;
+#if CONV_VERBOSE_TRACE
+    {
+        const char *kind = h2_frame_type_str(frame->hd.type);
+        CONV_TRACE("h2 TX %s sid=%d flags=0x%02x len=%u",
+                   kind, (int)frame->hd.stream_id,
+                   (unsigned)frame->hd.flags,
+                   (unsigned)frame->hd.length);
+    }
+#endif
     if (frame->hd.stream_id == (int32_t)s_h2.stream_id) {
         if (frame->hd.type == NGHTTP2_HEADERS) {
             s_h2.headers_sent = true;
@@ -750,9 +936,27 @@ static int ng_on_data_chunk_recv_cb(nghttp2_session *session,
 {
     (void)flags;
     (void)user_data;
+#if CONV_VERBOSE_TRACE
+    /* Per-DATA-chunk: shows how nghttp2 splits a large DATA frame into
+     * application chunks, plus the running gRPC-frame buffer fill level
+     * BEFORE handle_downlink consumes it. */
+    {
+        static uint32_t s_trace_chunk_calls;
+        s_trace_chunk_calls++;
+        if (s_trace_chunk_calls <= 8U || (s_trace_chunk_calls % 16U) == 0U) {
+            CONV_TRACE("rx DATA chunk #%lu sid=%d flags=0x%02x len=%u rx_buf_fill=%u",
+                       (unsigned long)s_trace_chunk_calls,
+                       (int)stream_id,
+                       (unsigned)flags,
+                       (unsigned)len,
+                       (unsigned)s_h2.rx_len);
+        }
+    }
+#endif
     if (stream_id == (int32_t)s_h2.stream_id && len > 0U) {
         handle_downlink(data, len);
     }
+
     /*
      * 2026-04-30 v9 — explicit flow-control consume.
      *
@@ -858,21 +1062,40 @@ static esp_err_t h2_connect_if_needed(void)
 
     /*
      * SINGLE-SESSION INVARIANT (2026-04-30):
-     * If we have already opened the TCP+H2 transport once during the lifetime
-     * of an active session, we are FORBIDDEN to silently establish a brand-new
-     * TCP connection — the server has no way to associate a fresh socket with
-     * the existing session_id, so any "reconnect" would secretly become a new
-     * gRPC stream that the server does not recognise (audio events would never
-     * come back, exactly the symptom seen on 2026-04-30 turn 12 deadlock).
+     * Within ONE active session, do not silently reopen TCP/H2 if the
+     * transport has already been opened AND THEN LOST while the session
+     * was still active — the server has no way to associate the new
+     * socket with the existing session_id, so any silent reconnect would
+     * secretly become a new gRPC stream that the server doesn't recognise
+     * (audio events would never come back, exactly the symptom seen on
+     * 2026-04-30 turn 12 deadlock).
      *
-     * Policy: if session_active==true AND we have ever connected, refuse the
-     * reconnect and force the active session to FAIL hard. The owner state
-     * machine will see CONVERSATION_STATE_IDLE and decide whether to start a
-     * brand-new conversation (which is the only legal way to get a new TCP).
+     * The trigger for this guard is "transport_ready was once true AND
+     * is now false within the same session". The conv_state_t struct is
+     * memset-zeroed when each conversation starts (start_conversation
+     * leaves session_active=true and transport_ready=false but DOES NOT
+     * carry over any sticky lifetime counter). h2_close() also flips
+     * transport_ready back to false. So the check has to consult a
+     * within-session flag, not a lifetime counter — using the lifetime
+     * connect_successes counter (v12 first attempt) trips the guard on
+     * EVERY new conversation after the first, which made every turn
+     * after turn 1 fail with "RECONNECT FORBIDDEN".
+     *
+     * To express "we lost transport mid-session", we look at
+     * server_ended (set by h2_mark_stream_ended when the peer closes)
+     * or stream_half_closed (h2_close sets it true). At the *start* of
+     * a fresh conversation neither flag is asserted (start_conversation
+     * doesn't touch them but conv_fail_active_session and h2_close both
+     * leave the session inactive, and a new conversation calling
+     * conversation_client_start_conversation sets session_active=true
+     * with stream_half_closed/server_ended still in their last state…
+     * which means we have to clear them at start_conversation too).
+     * Be explicit: only refuse if BOTH session_active AND we observed a
+     * server-side close during this session.
      */
-    if (s_conv.session_active && s_conv.connect_successes > 0U) {
+    if (s_conv.session_active && s_conv.server_ended) {
         ESP_LOGE(TAG,
-                 "RECONNECT FORBIDDEN: refusing silent TCP/H2 reconnect during active session sid='%s' (session must own one TCP for its full lifetime)",
+                 "RECONNECT FORBIDDEN: refusing silent TCP/H2 reconnect after server END_STREAM during active session sid='%s'",
                  s_conv.session_id[0] ? s_conv.session_id : "-");
         conv_set_error("reconnect-forbidden");
         return ESP_FAIL;
@@ -1189,7 +1412,20 @@ static esp_err_t h2_send_audio(const uint8_t *pcm, size_t len, uint64_t seq)
     }
     if (!s_h2.connected || s_conv.server_ended) return ESP_ERR_INVALID_STATE;
 
+#if CONV_VERBOSE_UPLINK_TRACE
+    {
+        const int64_t dt_ms = (esp_timer_get_time() - t0) / 1000LL;
+        ESP_LOGI(TAG, "TRACE uplink wire seq=%llu raw=%u grpc_frame=%u send_ms=%lld pending=%d srv_end=%d",
+                 (unsigned long long)seq,
+                 (unsigned)len,
+                 (unsigned)frame_len,
+                 (long long)dt_ms,
+                 (int)s_h2.data_pending,
+                 (int)s_conv.server_ended);
+    }
+#else
     if (seq < 5ULL || (seq % 25ULL) == 0ULL) {
+
         const int64_t dt_ms = (esp_timer_get_time() - t0) / 1000LL;
         ESP_LOGI(TAG, "uplink wire: seq=%llu raw=%u grpc_frame=%u send_ms=%lld",
                  (unsigned long long)seq,
@@ -1197,6 +1433,8 @@ static esp_err_t h2_send_audio(const uint8_t *pcm, size_t len, uint64_t seq)
                  (unsigned)frame_len,
                  (long long)dt_ms);
     }
+#endif
+
 
     return ESP_OK;
 }
@@ -1592,11 +1830,23 @@ esp_err_t conversation_client_start_conversation(const char *session_id)
 
     s_conv.session_active = true;
     s_conv.downlink_active = false;
+    /* Clear sticky transport-loss flags from any prior conversation so
+     * the SINGLE-SESSION RECONNECT FORBIDDEN guard (in
+     * h2_connect_if_needed) doesn't trip on the very first connect of
+     * THIS new conversation. The guard's "transport was lost mid-session"
+     * signal must only consider events observed WITHIN the current
+     * conversation, not carry-over state from the previous one.
+     * (2026-04-30 v12b) */
+    s_conv.server_ended = false;
+    s_conv.stream_half_closed = false;
+    s_conv.transport_ready = false;
+    s_conv.stream_ready = false;
     conv_set_state(CONVERSATION_STATE_CONNECTING);
     return ESP_OK;
 }
 
 esp_err_t conversation_client_start_talking(void)
+
 {
     if (s_conv.conv_state == CONVERSATION_STATE_IDLE) {
         esp_err_t r = conversation_client_start_conversation(NULL);
@@ -1658,4 +1908,9 @@ void conversation_client_set_error_listener(conversation_error_cb_t cb, void *ar
 uint32_t conversation_client_audio_complete_count(void)
 {
     return s_conv.audio_complete_count;
+}
+
+int64_t conversation_client_last_downlink_rx_us(void)
+{
+    return s_conv.last_downlink_rx_us;
 }

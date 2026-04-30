@@ -86,6 +86,7 @@ void conversation_client_set_error_listener(conversation_error_cb_t cb, void *ar
  * to wait for "TTS done" without stealing the dialog_downlink listener
  * slot. Safe to read from any task. */
 uint32_t conversation_client_audio_complete_count(void);
+int64_t  conversation_client_last_downlink_rx_us(void);
 
 /* ------------- high-level state machine --------------------------- */
 

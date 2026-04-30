@@ -46,11 +46,36 @@ static void dialog_downlink_on_audio_output(const uint8_t *pcm,
                                             void *arg)
 {
     (void)arg;
-    (void)seq;
 #if CONFIG_COLLAR_QEMU_OPENETH
-    /* Drop downlink audio entirely - we are doing a long-run plumbing
-     * test, not validating decoded TTS. */
-    (void)pcm; (void)len;
+    /* v17 — make the routing visible.
+     *
+     * Conversation_client decodes ConversationEvent.audio_output via
+     * pb_decode_bytes_discard(), which (a) walks every PCM byte without
+     * copying and (b) leaves pcm/len here as NULL/0 in the QEMU build.
+     * That is INTENTIONAL: real hardware uses pb_decode_string/copy
+     * into a playback buffer, but in QEMU we have no DAC and no need
+     * to keep the bytes around — we only care that they came in and
+     * how many.
+     *
+     * What we DO care about (and what the user asked for):
+     *   - did we get the listener callback at all?
+     *   - what's the sequence_number / cumulative count for THIS turn?
+     *   - did the very first audio_output of the turn fire the
+     *     "server reply began" hook (so qemu_user_loop can switch
+     *     uplink off in a real-hardware-like way)?
+     *
+     * So instead of `(void)pcm; (void)len;` we now log every call. */
+    static uint32_t s_qemu_audio_in_turn;
+    static uint32_t s_qemu_audio_total;
+    s_qemu_audio_in_turn++;
+    s_qemu_audio_total++;
+    ESP_LOGI(TAG,
+             "QEMU audio_output: turn_evt#%lu total#%lu seq=%lld pcm_ptr=%p pcm_len=%u (discarded)",
+             (unsigned long)s_qemu_audio_in_turn,
+             (unsigned long)s_qemu_audio_total,
+             (long long)seq,
+             (const void *)pcm,
+             (unsigned)len);
     if (!s_qemu_seen_audio_output_in_turn) {
         s_qemu_seen_audio_output_in_turn = true;
         ESP_LOGI(TAG, "first audio_output in turn (server reply began)");
@@ -58,10 +83,14 @@ static void dialog_downlink_on_audio_output(const uint8_t *pcm,
             s_qemu_first_audio_cb();
         }
     }
+    /* arm next-turn counter from on_audio_complete */
+    (void)s_qemu_audio_in_turn;
 #else
+    (void)seq;
     (void)dialog_playback_write(pcm, len);
 #endif
 }
+
 
 static void dialog_downlink_on_audio_complete(void *arg)
 {

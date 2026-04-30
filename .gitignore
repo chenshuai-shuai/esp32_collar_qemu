@@ -12,6 +12,7 @@ sdkconfig.ci
 # ---- runtime / debug logs ----
 log.txt
 *.log
+log_v*.txt
 
 # ---- python ----
 __pycache__/
